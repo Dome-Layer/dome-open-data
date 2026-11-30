@@ -1,0 +1,35 @@
+// Cloudflare Workers config for the DOME Open Data dashboard (Phase 2A step 4).
+// `npm run build` writes the page to dist/; then `wrangler deploy --env staging` or, on Francesco's
+// go, `wrangler deploy --env=""` (production). Deploys normally run from .github/workflows/deploy-web.yml.
+// There are no secrets: the page is public and the Worker reads one public object from the bucket.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dome-open-data-web",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    // HTML goes through the Worker (CSP nonce, headers); the hashed bundles, fonts and icons do not.
+    "run_worker_first": ["/*", "!/assets/*", "!/favicon.svg", "!/favicon.ico", "!/favicon-64.png", "!/apple-touch-icon.png"]
+  },
+  // The collector's private bucket. worker/index.ts is GET-only and addresses one key,
+  // public/dashboard.json, so nothing else in the bucket is reachable from the page.
+  "r2_buckets": [{ "binding": "OPEN_DATA", "bucket_name": "dome-open-data" }],
+  // Public content: production may be indexed (Francesco's call, 2026-11-27).
+  "vars": { "DOME_INDEXABLE": "true" },
+  "routes": [{ "pattern": "opendata.domelayer.com", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "env": {
+    "staging": {
+      "name": "dome-open-data-web-staging",
+      // Bindings are not inherited by an environment, so staging repeats it: same bucket, same
+      // single object, since a second copy would only go stale.
+      "r2_buckets": [{ "binding": "OPEN_DATA", "bucket_name": "dome-open-data" }],
+      "vars": { "DOME_INDEXABLE": "false" },
+      "routes": [{ "pattern": "opendata.staging.domelayer.com", "custom_domain": true }]
+    }
+  }
+}

@@ -1,0 +1,89 @@
+# Deploys the Open Data dashboard (web/, Phase 2A step 4) to Cloudflare Workers.
+#
+# - A push to `main` that touches web/ deploys STAGING only: dome-open-data-web-staging at
+#   opendata.staging.domelayer.com. This repo has no staging branch, so staging follows main.
+# - PRODUCTION (dome-open-data-web at opendata.domelayer.com) is deployed only by hand, from the
+#   Actions tab ("Run workflow", target production), on Francesco's go, after staging is checked.
+#
+# Secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, the organisation secrets the tools use
+# (this repository must be among the repositories they are shared with).
+
+name: deploy web
+
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/deploy-web.yml']
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to deploy
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-web-${{ github.event.inputs.target || 'staging' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy ${{ github.event.inputs.target || 'staging' }}
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    env:
+      TARGET: ${{ github.event.inputs.target || 'staging' }}
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck:worker
+      - run: npm test
+      - run: npm run build
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          message="$(git log -1 --format=%s | cut -c1-100)"
+          if [ "$TARGET" = "production" ]; then
+            npx wrangler deploy --env="" --tag "${GITHUB_SHA::7}" --message "$message"
+          else
+            npx wrangler deploy --env staging --tag "${GITHUB_SHA::7}" --message "$message"
+          fi
+      - name: Smoke test
+        run: |
+          set +e
+          if [ "$TARGET" = "production" ]; then HOST=https://opendata.domelayer.com; else HOST=https://opendata.staging.domelayer.com; fi
+          fail=0
+          check() { # path, expected status
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$HOST$1")
+            echo "$1 -> $code (want $2)"; [ "$code" = "$2" ] || fail=1
+          }
+          sleep 5
+          check / 200
+          check /data/dashboard.json 200
+          check /robots.txt 200
+          check /nope 404
+          headers=$(curl -s -D - -o page.html "$HOST/" | tr -d '\r')
+          nonce=$(echo "$headers" | grep -i '^content-security-policy:' | grep -oE "nonce-[A-Za-z0-9+/=]+" | cut -d- -f2-)
+          if [ -z "$nonce" ]; then echo "::error::no CSP nonce on /"; fail=1; fi
+          scripts=$(grep -o '<script' page.html | wc -l)
+          nonced=$(grep -oF "nonce=\"$nonce\"" page.html | wc -l)
+          echo "scripts=$scripts nonced=$nonced"
+          if [ "$nonced" -lt "$scripts" ]; then echo "::error::a script on / has no nonce"; fail=1; fi
+          robots=$(echo "$headers" | grep -i '^x-robots-tag' || true)
+          if [ "$TARGET" = "production" ] && [ -n "$robots" ]; then echo "::error::production must be indexable"; fail=1; fi
+          if [ "$TARGET" != "production" ] && [ -z "$robots" ]; then echo "::error::staging must send noindex"; fail=1; fi
+          curl -s "$HOST/data/dashboard.json" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("as_of", d["as_of"], "insights", len(d["insights"]))' || fail=1
+          exit $fail

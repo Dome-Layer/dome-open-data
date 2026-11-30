@@ -1,0 +1,6400 @@
+{
+ "as_of": "2026-11-26T15:27:20Z",
+ "how": "Code shortlists what changed, Claude writes it, and code proves every figure against the store or the insight is not published.",
+ "generated": {
+  "shortlisted": 6,
+  "published": 6,
+  "dropped": 0,
+  "kept_from_previous": 5,
+  "written_now": 1,
+  "model": "claude-opus-5-5",
+  "writer_error": null
+ },
+ "key_figures": [
+  {
+   "label": "Euro in US dollars",
+   "series_id": "ecb.fx.USD.EUR.SP00.A.EMU.D",
+   "unit": "USD per EUR",
+   "decimals": 4,
+   "latest_period": "2026-11-26",
+   "latest_reading": 1.0975,
+   "change_pct": -2.0527,
+   "change_from": "2026-10-22",
+   "vintage": "2026-11-26",
+   "source_id": "ecb_fx",
+   "licence": "ECB statistics reuse policy",
+   "attribution": "Source: European Central Bank, ECB Data Portal.",
+   "values": [
+    [
+     "2026-10-22",
+     1.1205
+    ],
+    [
+     "2026-10-23",
+     1.1193
+    ],
+    [
+     "2026-10-26",
+     1.1188
+    ],
+    [
+     "2026-10-27",
+     1.115
+    ],
+    [
+     "2026-10-28",
+     1.1133
+    ],
+    [
+     "2026-10-29",
+     1.113
+    ],
+    [
+     "2026-10-30",
+     1.1172
+    ],
+    [
+     "2026-11-02",
+     1.1216
+    ],
+    [
+     "2026-11-03",
+     1.1179
+    ],
+    [
+     "2026-11-04",
+     1.1267
+    ],
+    [
+     "2026-11-05",
+     1.1224
+    ],
+    [
+     "2026-11-06",
+     1.1165
+    ],
+    [
+     "2026-11-09",
+     1.1193
+    ],
+    [
+     "2026-11-10",
+     1.1214
+    ],
+    [
+     "2026-11-11",
+     1.1127
+    ],
+    [
+     "2026-11-12",
+     1.1081
+    ],
+    [
+     "2026-11-13",
+     1.1052
+    ],
+    [
+     "2026-11-16",
+     1.1014
+    ],
+    [
+     "2026-11-17",
+     1.0989
+    ],
+    [
+     "2026-11-18",
+     1.0968
+    ],
+    [
+     "2026-11-19",
+     1.0992
+    ],
+    [
+     "2026-11-20",
+     1.099
+    ],
+    [
+     "2026-11-23",
+     1.0939
+    ],
+    [
+     "2026-11-24",
+     1.0963
+    ],
+    [
+     "2026-11-25",
+     1.0935
+    ],
+    [
+     "2026-11-26",
+     1.0975
+    ]
+   ]
+  },
+  {
+   "label": "ECB deposit rate",
+   "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+   "unit": "Percent per annum",
+   "decimals": 2,
+   "latest_period": "2026-09-16",
+   "latest_reading": 2.5,
+   "unchanged_since": "2026-09-16",
+   "change_pct": 25.0,
+   "change_from": "2025-11-30",
+   "vintage": "2026-10-21",
+   "source_id": "ecb_policy_rates",
+   "licence": "ECB statistics reuse policy",
+   "attribution": "Source: European Central Bank, ECB Data Portal.",
+   "values": [
+    [
+     "2025-11-30",
+     2.0
+    ],
+    [
+     "2025-12-31",
+     2.0
+    ],
+    [
+     "2026-01-31",
+     2.0
+    ],
+    [
+     "2026-02-28",
+     2.0
+    ],
+    [
+     "2026-03-31",
+     2.0
+    ],
+    [
+     "2026-04-30",
+     2.0
+    ],
+    [
+     "2026-05-31",
+     2.0
+    ],
+    [
+     "2026-06-30",
+     2.25
+    ],
+    [
+     "2026-07-31",
+     2.25
+    ],
+    [
+     "2026-08-31",
+     2.25
+    ],
+    [
+     "2026-09-30",
+     2.5
+    ],
+    [
+     "2026-10-31",
+     2.5
+    ],
+    [
+     "2026-11-30",
+     2.5
+    ]
+   ]
+  },
+  {
+   "label": "Brent crude, $ a barrel",
+   "series_id": "worldbank.pinksheet.CRUDE_OIL_BRENT.WLD.M",
+   "unit": "$/bbl",
+   "decimals": 1,
+   "latest_period": "2026-09-01",
+   "latest_reading": 116.8,
+   "change_pct": 71.7647,
+   "change_from": "2025-09-01",
+   "vintage": "2026-10-21",
+   "source_id": "worldbank_pinksheet",
+   "licence": "CC BY 4.0",
+   "attribution": "Source: World Bank, Commodity Price Data (The Pink Sheet).",
+   "values": [
+    [
+     "2025-09-01",
+     68.0
+    ],
+    [
+     "2025-10-01",
+     64.7
+    ],
+    [
+     "2025-11-01",
+     63.6
+    ],
+    [
+     "2025-12-01",
+     62.7
+    ],
+    [
+     "2026-01-01",
+     66.8
+    ],
+    [
+     "2026-02-01",
+     71.1
+    ],
+    [
+     "2026-03-01",
+     103.7
+    ],
+    [
+     "2026-04-01",
+     120.4
+    ],
+    [
+     "2026-05-01",
+     107.5
+    ],
+    [
+     "2026-06-01",
+     85.4
+    ],
+    [
+     "2026-07-01",
+     83.4
+    ],
+    [
+     "2026-08-01",
+     90.9
+    ],
+    [
+     "2026-09-01",
+     116.8
+    ]
+   ]
+  },
+  {
+   "label": "European gas, $ per mmbtu",
+   "series_id": "worldbank.pinksheet.NATURAL_GAS_EUROPE.WLD.M",
+   "unit": "$/mmbtu",
+   "decimals": 2,
+   "latest_period": "2026-09-01",
+   "latest_reading": 25.42,
+   "change_pct": 128.5971,
+   "change_from": "2025-09-01",
+   "vintage": "2026-10-21",
+   "source_id": "worldbank_pinksheet",
+   "licence": "CC BY 4.0",
+   "attribution": "Source: World Bank, Commodity Price Data (The Pink Sheet).",
+   "values": [
+    [
+     "2025-09-01",
+     11.12
+    ],
+    [
+     "2025-10-01",
+     10.89
+    ],
+    [
+     "2025-11-01",
+     10.42
+    ],
+    [
+     "2025-12-01",
+     9.48
+    ],
+    [
+     "2026-01-01",
+     11.76
+    ],
+    [
+     "2026-02-01",
+     11.24
+    ],
+    [
+     "2026-03-01",
+     17.91
+    ],
+    [
+     "2026-04-01",
+     15.41
+    ],
+    [
+     "2026-05-01",
+     16.17
+    ],
+    [
+     "2026-06-01",
+     15.17
+    ],
+    [
+     "2026-07-01",
+     18.06
+    ],
+    [
+     "2026-08-01",
+     21.11
+    ],
+    [
+     "2026-09-01",
+     25.42
+    ]
+   ]
+  }
+ ],
+ "insights": [
+  {
+   "id": "record:ecb.fx.USD.EUR.SP00.A.EMU.D",
+   "fingerprint": "187c90247f804fa8",
+   "detector": "record",
+   "tag": "Milestone",
+   "headline": "The euro fell to 1.0935 dollars on 25 November 2026, its lowest since 2 April 2025",
+   "body": "EUR/USD (US dollar per euro) was 1.0935 on 25 November 2026, the lowest since 2 April 2025, when it stood at 1.0803. Earlier in the month, on 4 November 2026, it had been as high as 1.1267.",
+   "caveat": null,
+   "figures_used": [
+    "value",
+    "date",
+    "since_date",
+    "since_value",
+    "recent_other_value",
+    "recent_other_date"
+   ],
+   "figures_checked": "figures checked: 9 of 9",
+   "checked": 9,
+   "total": 9,
+   "written_by": "claude-opus-5-5",
+   "sources": [
+    {
+     "source_id": "ecb_fx",
+     "name": "ECB euro reference exchange rates",
+     "attribution": "Source: European Central Bank, ECB Data Portal."
+    }
+   ],
+   "charts": [
+    {
+     "series_id": "ecb.fx.USD.EUR.SP00.A.EMU.D",
+     "label": "EUR/USD",
+     "unit": "USD per EUR",
+     "source_id": "ecb_fx",
+     "licence": "ECB statistics reuse policy",
+     "attribution": "Source: European Central Bank, ECB Data Portal.",
+     "values": [
+      [
+       "2026-10-12",
+       1.1181
+      ],
+      [
+       "2026-10-13",
+       1.1188
+      ],
+      [
+       "2026-10-14",
+       1.1195
+      ],
+      [
+       "2026-10-15",
+       1.1208
+      ],
+      [
+       "2026-10-16",
+       1.1253
+      ],
+      [
+       "2026-10-19",
+       1.1225
+      ],
+      [
+       "2026-10-20",
+       1.1215
+      ],
+      [
+       "2026-10-21",
+       1.1234
+      ],
+      [
+       "2026-10-22",
+       1.1205
+      ],
+      [
+       "2026-10-23",
+       1.1193
+      ],
+      [
+       "2026-10-26",
+       1.1188
+      ],
+      [
+       "2026-10-27",
+       1.115
+      ],
+      [
+       "2026-10-28",
+       1.1133
+      ],
+      [
+       "2026-10-29",
+       1.113
+      ],
+      [
+       "2026-10-30",
+       1.1172
+      ],
+      [
+       "2026-11-02",
+       1.1216
+      ],
+      [
+       "2026-11-03",
+       1.1179
+      ],
+      [
+       "2026-11-04",
+       1.1267
+      ],
+      [
+       "2026-11-05",
+       1.1224
+      ],
+      [
+       "2026-11-06",
+       1.1165
+      ],
+      [
+       "2026-11-09",
+       1.1193
+      ],
+      [
+       "2026-11-10",
+       1.1214
+      ],
+      [
+       "2026-11-11",
+       1.1127
+      ],
+      [
+       "2026-11-12",
+       1.1081
+      ],
+      [
+       "2026-11-13",
+       1.1052
+      ],
+      [
+       "2026-11-16",
+       1.1014
+      ],
+      [
+       "2026-11-17",
+       1.0989
+      ],
+      [
+       "2026-11-18",
+       1.0968
+      ],
+      [
+       "2026-11-19",
+       1.0992
+      ],
+      [
+       "2026-11-20",
+       1.099
+      ],
+      [
+       "2026-11-23",
+       1.0939
+      ],
+      [
+       "2026-11-24",
+       1.0963
+      ],
+      [
+       "2026-11-25",
+       1.0935
+      ],
+      [
+       "2026-11-26",
+       1.0975
+      ]
+     ]
+    }
+   ],
+   "evidence": {
+    "reads": [
+     {
+      "key": "clean/economy/ecb__fx/vintage=2026-11-26/part-0.parquet",
+      "sha256": "e89ae61beff85cb24394d673bb65b267b8d415d3f919c6355d01c26d7b4eb845"
+     }
+    ],
+    "figures": [
+     {
+      "source_id": "ecb_fx",
+      "licence": "ECB statistics reuse policy",
+      "attribution": "Source: European Central Bank, ECB Data Portal.",
+      "values": [
+       {
+        "id": "value",
+        "meaning": "EUR/USD, the lowest observation in a long time",
+        "display": "1.0935",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.USD.EUR.SP00.A.EMU.D",
+          "period": "2026-11-25",
+          "vintage": "2026-11-26"
+         }
+        },
+        "number": 1.0935,
+        "percent": false
+       },
+       {
+        "id": "date",
+        "meaning": "date of the lowest observation",
+        "display": "25 November 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.USD.EUR.SP00.A.EMU.D",
+          "period": "2026-11-25",
+          "vintage": "2026-11-26"
+         }
+        },
+        "date": "2026-11-25",
+        "granularity": "day"
+       },
+       {
+        "id": "since_date",
+        "meaning": "the last earlier observation at least as low",
+        "display": "2 April 2025",
+        "calc": {
+         "op": "since",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.USD.EUR.SP00.A.EMU.D",
+          "period": "2026-11-25",
+          "vintage": "2026-11-26"
+         },
+         "direction": "low"
+        },
+        "date": "2025-04-02",
+        "granularity": "day"
+       },
+       {
+        "id": "since_value",
+        "meaning": "EUR/USD on that earlier date",
+        "display": "1.0803",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.USD.EUR.SP00.A.EMU.D",
+          "period": "2025-04-02",
+          "vintage": "2026-11-26"
+         }
+        },
+        "number": 1.0803,
+        "percent": false
+       },
+       {
+        "id": "recent_other_value",
+        "meaning": "the highest value in the 30 days before",
+        "display": "1.1267",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.USD.EUR.SP00.A.EMU.D",
+          "period": "2026-11-04",
+          "vintage": "2026-11-26"
+         }
+        },
+        "number": 1.1267,
+        "percent": false
+       },
+       {
+        "id": "recent_other_date",
+        "meaning": "date of that highest value",
+        "display": "4 November 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.USD.EUR.SP00.A.EMU.D",
+          "period": "2026-11-04",
+          "vintage": "2026-11-26"
+         }
+        },
+        "date": "2026-11-04",
+        "granularity": "day"
+       }
+      ]
+     }
+    ],
+    "matches": [
+     {
+      "text": "25 November 2026",
+      "figure": "date"
+     },
+     {
+      "text": "2 April 2025",
+      "figure": "since_date"
+     },
+     {
+      "text": "1.0935",
+      "figure": "value"
+     },
+     {
+      "text": "25 November 2026",
+      "figure": "date"
+     },
+     {
+      "text": "2 April 2025",
+      "figure": "since_date"
+     },
+     {
+      "text": "4 November 2026",
+      "figure": "recent_other_date"
+     },
+     {
+      "text": "1.0935",
+      "figure": "value"
+     },
+     {
+      "text": "1.0803",
+      "figure": "since_value"
+     },
+     {
+      "text": "1.1267",
+      "figure": "recent_other_value"
+     }
+    ]
+   }
+  },
+  {
+   "id": "move:ecb_currencies",
+   "fingerprint": "d944bfc0f9197e16",
+   "detector": "move",
+   "tag": "Outlier",
+   "headline": "The Brazilian real saw the largest move of 29 currencies against the euro, with EUR/BRL up 11.8%",
+   "body": "EUR/BRL rose from 5.6574 on 22 October 2026 to 6.3272 on 26 November 2026, +11.8% in five weeks. The second largest move among the 29 currencies was EUR/ILS, at +4.9%. Most of the rise came in one step, from 5.6485 on 23 October 2026 to 6.2523 on 26 October 2026: +10.7%.",
+   "caveat": null,
+   "figures_used": [
+    "compared",
+    "change_pct",
+    "start_value",
+    "start_date",
+    "end_value",
+    "end_date",
+    "weeks",
+    "runner_up_pct",
+    "step_from_value",
+    "step_from_date",
+    "step_to_value",
+    "step_to_date",
+    "step_pct"
+   ],
+   "figures_checked": "figures checked: 15 of 15",
+   "checked": 15,
+   "total": 15,
+   "written_by": "claude-opus-5-5",
+   "sources": [
+    {
+     "source_id": "ecb_fx",
+     "name": "ECB euro reference exchange rates",
+     "attribution": "Source: European Central Bank, ECB Data Portal."
+    }
+   ],
+   "charts": [
+    {
+     "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+     "label": "EUR/BRL",
+     "unit": "BRL per EUR",
+     "source_id": "ecb_fx",
+     "licence": "ECB statistics reuse policy",
+     "attribution": "Source: European Central Bank, ECB Data Portal.",
+     "values": [
+      [
+       "2026-10-22",
+       5.6574
+      ],
+      [
+       "2026-10-23",
+       5.6485
+      ],
+      [
+       "2026-10-26",
+       6.2523
+      ],
+      [
+       "2026-10-27",
+       5.9624
+      ],
+      [
+       "2026-10-28",
+       5.9307
+      ],
+      [
+       "2026-10-29",
+       5.9563
+      ],
+      [
+       "2026-10-30",
+       6.0692
+      ],
+      [
+       "2026-11-02",
+       6.099
+      ],
+      [
+       "2026-11-03",
+       6.1411
+      ],
+      [
+       "2026-11-04",
+       6.1579
+      ],
+      [
+       "2026-11-05",
+       6.1355
+      ],
+      [
+       "2026-11-06",
+       6.1449
+      ],
+      [
+       "2026-11-09",
+       6.1748
+      ],
+      [
+       "2026-11-10",
+       6.2257
+      ],
+      [
+       "2026-11-11",
+       6.1827
+      ],
+      [
+       "2026-11-12",
+       6.2241
+      ],
+      [
+       "2026-11-13",
+       6.2595
+      ],
+      [
+       "2026-11-16",
+       6.2838
+      ],
+      [
+       "2026-11-17",
+       6.3539
+      ],
+      [
+       "2026-11-18",
+       6.3818
+      ],
+      [
+       "2026-11-19",
+       6.4765
+      ],
+      [
+       "2026-11-20",
+       6.5259
+      ],
+      [
+       "2026-11-23",
+       6.5611
+      ],
+      [
+       "2026-11-24",
+       6.4349
+      ],
+      [
+       "2026-11-25",
+       6.4531
+      ],
+      [
+       "2026-11-26",
+       6.3272
+      ]
+     ]
+    }
+   ],
+   "evidence": {
+    "reads": [
+     {
+      "key": "clean/economy/ecb__fx/vintage=2026-11-26/part-0.parquet",
+      "sha256": "e89ae61beff85cb24394d673bb65b267b8d415d3f919c6355d01c26d7b4eb845"
+     }
+    ],
+    "figures": [
+     {
+      "source_id": "ecb_fx",
+      "licence": "ECB statistics reuse policy",
+      "attribution": "Source: European Central Bank, ECB Data Portal.",
+      "values": [
+       {
+        "id": "start_value",
+        "meaning": "EUR/BRL at the start of the window",
+        "display": "5.6574",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-10-22",
+          "vintage": "2026-11-26"
+         }
+        },
+        "number": 5.6574,
+        "percent": false
+       },
+       {
+        "id": "start_date",
+        "meaning": "start of the window",
+        "display": "22 October 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-10-22",
+          "vintage": "2026-11-26"
+         }
+        },
+        "date": "2026-10-22",
+        "granularity": "day"
+       },
+       {
+        "id": "end_value",
+        "meaning": "EUR/BRL at the end of the window",
+        "display": "6.3272",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-11-26",
+          "vintage": "2026-11-26"
+         }
+        },
+        "number": 6.3272,
+        "percent": false
+       },
+       {
+        "id": "end_date",
+        "meaning": "end of the window",
+        "display": "26 November 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-11-26",
+          "vintage": "2026-11-26"
+         }
+        },
+        "date": "2026-11-26",
+        "granularity": "day"
+       },
+       {
+        "id": "change_pct",
+        "meaning": "change in EUR/BRL over the window",
+        "display": "+11.8%",
+        "calc": {
+         "op": "pct",
+         "from": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-10-22",
+          "vintage": "2026-11-26"
+         },
+         "to": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-11-26",
+          "vintage": "2026-11-26"
+         }
+        },
+        "number": 11.839360837133682,
+        "percent": true
+       },
+       {
+        "id": "compared",
+        "meaning": "currencies against the euro quoted over the window and compared",
+        "display": "29",
+        "calc": {
+         "op": "quoted",
+         "source_id": "ecb_fx",
+         "vintage": "2026-11-26",
+         "since": "2026-10-22",
+         "until": "2026-11-26",
+         "quoted_within_days": 10
+        },
+        "number": 29.0,
+        "percent": false
+       },
+       {
+        "id": "rank",
+        "meaning": "rank of EUR/BRL by size of move (1 = largest)",
+        "display": "1",
+        "calc": {
+         "op": "rank",
+         "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+         "source_id": "ecb_fx",
+         "vintage": "2026-11-26",
+         "since": "2026-10-22",
+         "until": "2026-11-26",
+         "quoted_within_days": 10
+        },
+        "number": 1.0,
+        "percent": false
+       },
+       {
+        "id": "weeks",
+        "meaning": "length of the window in weeks",
+        "display": "5 weeks",
+        "calc": {
+         "op": "weeks",
+         "from": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-10-22",
+          "vintage": "2026-11-26"
+         },
+         "to": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-11-26",
+          "vintage": "2026-11-26"
+         }
+        },
+        "number": 5.0,
+        "percent": false
+       },
+       {
+        "id": "runner_up_pct",
+        "meaning": "change in EUR/ILS, the second largest move",
+        "display": "+4.9%",
+        "calc": {
+         "op": "pct",
+         "from": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.ILS.EUR.SP00.A.EMU.D",
+          "period": "2026-10-22",
+          "vintage": "2026-11-26"
+         },
+         "to": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.ILS.EUR.SP00.A.EMU.D",
+          "period": "2026-11-26",
+          "vintage": "2026-11-26"
+         }
+        },
+        "number": 4.8615897082471715,
+        "percent": true
+       },
+       {
+        "id": "step_from_value",
+        "meaning": "EUR/BRL just before its largest single step",
+        "display": "5.6485",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-10-23",
+          "vintage": "2026-11-26"
+         }
+        },
+        "number": 5.6485,
+        "percent": false
+       },
+       {
+        "id": "step_from_date",
+        "meaning": "observation before the largest single step",
+        "display": "23 October 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-10-23",
+          "vintage": "2026-11-26"
+         }
+        },
+        "date": "2026-10-23",
+        "granularity": "day"
+       },
+       {
+        "id": "step_to_value",
+        "meaning": "EUR/BRL just after its largest single step",
+        "display": "6.2523",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-10-26",
+          "vintage": "2026-11-26"
+         }
+        },
+        "number": 6.2523,
+        "percent": false
+       },
+       {
+        "id": "step_to_date",
+        "meaning": "observation after the largest single step",
+        "display": "26 October 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-10-26",
+          "vintage": "2026-11-26"
+         }
+        },
+        "date": "2026-10-26",
+        "granularity": "day"
+       },
+       {
+        "id": "step_pct",
+        "meaning": "the largest single step in EUR/BRL, in one go",
+        "display": "+10.7%",
+        "calc": {
+         "op": "pct",
+         "from": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-10-23",
+          "vintage": "2026-11-26"
+         },
+         "to": {
+          "source_id": "ecb_fx",
+          "series_id": "ecb.fx.BRL.EUR.SP00.A.EMU.D",
+          "period": "2026-10-26",
+          "vintage": "2026-11-26"
+         }
+        },
+        "number": 10.68956360095601,
+        "percent": true
+       }
+      ]
+     }
+    ],
+    "matches": [
+     {
+      "text": "29",
+      "figure": "compared"
+     },
+     {
+      "text": "11.8%",
+      "figure": "change_pct"
+     },
+     {
+      "text": "22 October 2026",
+      "figure": "start_date"
+     },
+     {
+      "text": "26 November 2026",
+      "figure": "end_date"
+     },
+     {
+      "text": "23 October 2026",
+      "figure": "step_from_date"
+     },
+     {
+      "text": "26 October 2026",
+      "figure": "step_to_date"
+     },
+     {
+      "text": "5.6574",
+      "figure": "start_value"
+     },
+     {
+      "text": "6.3272",
+      "figure": "end_value"
+     },
+     {
+      "text": "+11.8%",
+      "figure": "change_pct"
+     },
+     {
+      "text": "29",
+      "figure": "compared"
+     },
+     {
+      "text": "+4.9%",
+      "figure": "runner_up_pct"
+     },
+     {
+      "text": "5.6485",
+      "figure": "step_from_value"
+     },
+     {
+      "text": "6.2523",
+      "figure": "step_to_value"
+     },
+     {
+      "text": "+10.7%",
+      "figure": "step_pct"
+     },
+     {
+      "text": "five",
+      "figure": "weeks"
+     }
+    ]
+   }
+  },
+  {
+   "id": "revision:GDPC1",
+   "fingerprint": "b84ed710ccdc1378",
+   "detector": "revision",
+   "tag": "Revision",
+   "headline": "US real GDP growth for Q3 2026 revised up to +4.28% from +3.37%",
+   "body": "US real GDP for Q3 2026 was first published on 29 October 2026 at +3.37% annualised growth. The version published on 25 November 2026 shows +4.28%, a revision of +0.91 points.",
+   "caveat": null,
+   "figures_used": [
+    "period",
+    "was",
+    "now",
+    "revision",
+    "older_published",
+    "newer_published"
+   ],
+   "figures_checked": "figures checked: 9 of 9",
+   "checked": 9,
+   "total": 9,
+   "written_by": "claude-opus-5-5",
+   "sources": [
+    {
+     "source_id": "fred_alfred",
+     "name": "ALFRED, every published version of US headline series",
+     "attribution": "Source: U.S. Bureau of Economic Analysis, U.S. Bureau of Labor Statistics and Board of Governors of the Federal Reserve System, via ALFRED, Federal Reserve Bank of St. Louis."
+    }
+   ],
+   "charts": [
+    {
+     "series_id": "fred.alfred.GDPC1.USA.Q",
+     "label": "US real GDP, annualised growth",
+     "source_id": "fred_alfred",
+     "licence": "Public domain (US government work)",
+     "attribution": "Source: U.S. Bureau of Economic Analysis, U.S. Bureau of Labor Statistics and Board of Governors of the Federal Reserve System, via ALFRED, Federal Reserve Bank of St. Louis.",
+     "values": {
+      "2026-10-29": [
+       [
+        "2024-10-01",
+        2.4041591366961157
+       ],
+       [
+        "2025-01-01",
+        0.1431117819876926
+       ],
+       [
+        "2025-04-01",
+        4.022903797853417
+       ],
+       [
+        "2025-07-01",
+        3.880333765437727
+       ],
+       [
+        "2025-10-01",
+        0.20773460174559055
+       ],
+       [
+        "2026-01-01",
+        2.491776410825386
+       ],
+       [
+        "2026-04-01",
+        2.2202083203100687
+       ],
+       [
+        "2026-07-01",
+        3.369618941355945
+       ]
+      ],
+      "2026-11-25": [
+       [
+        "2024-10-01",
+        2.4041591366961157
+       ],
+       [
+        "2025-01-01",
+        0.1431117819876926
+       ],
+       [
+        "2025-04-01",
+        4.022903797853417
+       ],
+       [
+        "2025-07-01",
+        3.880333765437727
+       ],
+       [
+        "2025-10-01",
+        0.20773460174559055
+       ],
+       [
+        "2026-01-01",
+        2.491776410825386
+       ],
+       [
+        "2026-04-01",
+        2.2202083203100687
+       ],
+       [
+        "2026-07-01",
+        4.281933367573587
+       ]
+      ]
+     }
+    }
+   ],
+   "evidence": {
+    "reads": [
+     {
+      "key": "raw/fred/alfred/series=GDPC1/vintage=2026-10-29/GDPC1_20261029.csv.gz",
+      "sha256": "36c42c921cec8323a8fc224ac82046739fcc018844af16745ca9cf6dd08f347b"
+     },
+     {
+      "key": "raw/fred/alfred/series=GDPC1/vintage=2026-11-25/GDPC1_20261125.csv.gz",
+      "sha256": "843bfdfc94862ea6b2af5eb97602524f4ef8d7c13c56601802466e82e1636486"
+     }
+    ],
+    "figures": [
+     {
+      "source_id": "fred_alfred",
+      "licence": "Public domain (US government work)",
+      "attribution": "Source: U.S. Bureau of Economic Analysis, U.S. Bureau of Labor Statistics and Board of Governors of the Federal Reserve System, via ALFRED, Federal Reserve Bank of St. Louis.",
+      "values": [
+       {
+        "id": "period",
+        "meaning": "the quarter revised",
+        "display": "Q3 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.GDPC1.USA.Q",
+          "period": "2026-07-01",
+          "vintage": "2026-11-25"
+         }
+        },
+        "date": "2026-07-01",
+        "granularity": "quarter"
+       },
+       {
+        "id": "was",
+        "meaning": "US real GDP, annualised growth, as published on 29 October 2026",
+        "display": "+3.37%",
+        "calc": {
+         "op": "measure",
+         "measure": "annualised_growth",
+         "ref": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.GDPC1.USA.Q",
+          "period": "2026-07-01",
+          "vintage": "2026-10-29"
+         }
+        },
+        "number": 3.369618941355945,
+        "percent": true
+       },
+       {
+        "id": "now",
+        "meaning": "US real GDP, annualised growth, as published on 25 November 2026",
+        "display": "+4.28%",
+        "calc": {
+         "op": "measure",
+         "measure": "annualised_growth",
+         "ref": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.GDPC1.USA.Q",
+          "period": "2026-07-01",
+          "vintage": "2026-11-25"
+         }
+        },
+        "number": 4.281933367573587,
+        "percent": true
+       },
+       {
+        "id": "revision",
+        "meaning": "the revision, in points",
+        "display": "+0.91 points",
+        "calc": {
+         "op": "revision",
+         "measure": "annualised_growth",
+         "from": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.GDPC1.USA.Q",
+          "period": "2026-07-01",
+          "vintage": "2026-10-29"
+         },
+         "to": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.GDPC1.USA.Q",
+          "period": "2026-07-01",
+          "vintage": "2026-11-25"
+         }
+        },
+        "number": 0.9123144262176419,
+        "percent": false
+       },
+       {
+        "id": "older_published",
+        "meaning": "publication date of the earlier version",
+        "display": "29 October 2026",
+        "calc": {
+         "op": "published",
+         "ref": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.GDPC1.USA.Q",
+          "period": "2026-07-01",
+          "vintage": "2026-10-29"
+         }
+        },
+        "date": "2026-10-29",
+        "granularity": "day"
+       },
+       {
+        "id": "newer_published",
+        "meaning": "publication date of the newer version",
+        "display": "25 November 2026",
+        "calc": {
+         "op": "published",
+         "ref": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.GDPC1.USA.Q",
+          "period": "2026-07-01",
+          "vintage": "2026-11-25"
+         }
+        },
+        "date": "2026-11-25",
+        "granularity": "day"
+       }
+      ]
+     }
+    ],
+    "matches": [
+     {
+      "text": "Q3 2026",
+      "figure": "period"
+     },
+     {
+      "text": "+4.28%",
+      "figure": "now"
+     },
+     {
+      "text": "+3.37%",
+      "figure": "was"
+     },
+     {
+      "text": "29 October 2026",
+      "figure": "older_published"
+     },
+     {
+      "text": "25 November 2026",
+      "figure": "newer_published"
+     },
+     {
+      "text": "Q3 2026",
+      "figure": "period"
+     },
+     {
+      "text": "+3.37%",
+      "figure": "was"
+     },
+     {
+      "text": "+4.28%",
+      "figure": "now"
+     },
+     {
+      "text": "+0.91",
+      "figure": "revision"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lead_lag:energy_then_ecb",
+   "fingerprint": "c4116ae8b5b2515b",
+   "detector": "lead_lag",
+   "tag": "Pattern",
+   "headline": "ECB deposit rate rose twice in 2026 after Brent crude and European gas jumped in March 2026",
+   "body": "Brent crude went from 71.1 $/bbl in February 2026 to 103.7 in March 2026, +45.9%, and European natural gas from 11.24 to 17.91 $/mmbtu, +59.3%. 3 months later, on 17 June 2026, the ECB deposit facility rate moved to 2.25% from 2.00%, where it had held for 371 days since 11 June 2025. It then went to 2.50% on 16 September 2026.",
+   "caveat": "A pattern in the data, not proof of cause.",
+   "figures_used": [
+    "crude_oil_brent_from_value",
+    "crude_oil_brent_from_date",
+    "crude_oil_brent_to_value",
+    "crude_oil_brent_to_date",
+    "crude_oil_brent_pct",
+    "natural_gas_europe_from_value",
+    "natural_gas_europe_to_value",
+    "natural_gas_europe_pct",
+    "crude_oil_brent_lag_months",
+    "change_1_date",
+    "change_1_value",
+    "held_value",
+    "held_days",
+    "held_since",
+    "change_2_value",
+    "change_2_date"
+   ],
+   "figures_checked": "figures checked: 18 of 18",
+   "checked": 18,
+   "total": 18,
+   "written_by": "claude-opus-5-5",
+   "sources": [
+    {
+     "source_id": "ecb_policy_rates",
+     "name": "ECB key interest rates",
+     "attribution": "Source: European Central Bank, ECB Data Portal."
+    },
+    {
+     "source_id": "worldbank_pinksheet",
+     "name": "World Bank Commodity Price Data (The Pink Sheet), monthly prices",
+     "attribution": "Source: World Bank, Commodity Price Data (The Pink Sheet)."
+    }
+   ],
+   "charts": [
+    {
+     "series_id": "worldbank.pinksheet.CRUDE_OIL_BRENT.WLD.M",
+     "label": "Crude oil, Brent",
+     "unit": "$/bbl",
+     "source_id": "worldbank_pinksheet",
+     "licence": "CC BY 4.0",
+     "attribution": "Source: World Bank, Commodity Price Data (The Pink Sheet).",
+     "values": [
+      [
+       "2025-10-01",
+       64.7
+      ],
+      [
+       "2025-11-01",
+       63.6
+      ],
+      [
+       "2025-12-01",
+       62.7
+      ],
+      [
+       "2026-01-01",
+       66.8
+      ],
+      [
+       "2026-02-01",
+       71.1
+      ],
+      [
+       "2026-03-01",
+       103.7
+      ],
+      [
+       "2026-04-01",
+       120.4
+      ],
+      [
+       "2026-05-01",
+       107.5
+      ],
+      [
+       "2026-06-01",
+       85.4
+      ],
+      [
+       "2026-07-01",
+       83.4
+      ],
+      [
+       "2026-08-01",
+       90.9
+      ],
+      [
+       "2026-09-01",
+       116.8
+      ]
+     ]
+    },
+    {
+     "series_id": "worldbank.pinksheet.NATURAL_GAS_EUROPE.WLD.M",
+     "label": "Natural gas, Europe",
+     "unit": "$/mmbtu",
+     "source_id": "worldbank_pinksheet",
+     "licence": "CC BY 4.0",
+     "attribution": "Source: World Bank, Commodity Price Data (The Pink Sheet).",
+     "values": [
+      [
+       "2025-10-01",
+       10.89
+      ],
+      [
+       "2025-11-01",
+       10.42
+      ],
+      [
+       "2025-12-01",
+       9.48
+      ],
+      [
+       "2026-01-01",
+       11.76
+      ],
+      [
+       "2026-02-01",
+       11.24
+      ],
+      [
+       "2026-03-01",
+       17.91
+      ],
+      [
+       "2026-04-01",
+       15.41
+      ],
+      [
+       "2026-05-01",
+       16.17
+      ],
+      [
+       "2026-06-01",
+       15.17
+      ],
+      [
+       "2026-07-01",
+       18.06
+      ],
+      [
+       "2026-08-01",
+       21.11
+      ],
+      [
+       "2026-09-01",
+       25.42
+      ]
+     ]
+    },
+    {
+     "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+     "label": "ECB deposit facility rate",
+     "unit": "Percent per annum",
+     "step": true,
+     "source_id": "ecb_policy_rates",
+     "licence": "ECB statistics reuse policy",
+     "attribution": "Source: European Central Bank, ECB Data Portal.",
+     "values": [
+      [
+       "2024-09-18",
+       3.5
+      ],
+      [
+       "2024-10-23",
+       3.25
+      ],
+      [
+       "2024-12-18",
+       3.0
+      ],
+      [
+       "2025-02-05",
+       2.75
+      ],
+      [
+       "2025-03-12",
+       2.5
+      ],
+      [
+       "2025-04-23",
+       2.25
+      ],
+      [
+       "2025-06-11",
+       2.0
+      ],
+      [
+       "2026-06-17",
+       2.25
+      ],
+      [
+       "2026-09-16",
+       2.5
+      ]
+     ]
+    }
+   ],
+   "evidence": {
+    "reads": [
+     {
+      "key": "clean/economy/ecb__policy_rates/vintage=2026-10-21/part-0.parquet",
+      "sha256": "8d3ba9319cd6de01ce4e765e041a0ba41997c2749ee7a5ce64f07a17117b48ed"
+     },
+     {
+      "key": "clean/trade/worldbank__pinksheet/vintage=2026-10-21/part-0.parquet",
+      "sha256": "b2d5d4b85a66ee2e6e896dc5afca72d0d1dba8ff64794a6d4dc352d6dc8b70d2"
+     }
+    ],
+    "figures": [
+     {
+      "source_id": "ecb_policy_rates",
+      "licence": "ECB statistics reuse policy",
+      "attribution": "Source: European Central Bank, ECB Data Portal.",
+      "values": [
+       {
+        "id": "held_value",
+        "meaning": "ECB deposit facility rate during the hold",
+        "display": "2.00%",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "ecb_policy_rates",
+          "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+          "period": "2025-06-11",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 2.0,
+        "percent": true
+       },
+       {
+        "id": "held_since",
+        "meaning": "when ECB deposit facility rate was last changed before the hold",
+        "display": "11 June 2025",
+        "calc": {
+         "op": "held_since",
+         "ref": {
+          "source_id": "ecb_policy_rates",
+          "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+          "period": "2026-06-17",
+          "vintage": "2026-10-21"
+         }
+        },
+        "date": "2025-06-11",
+        "granularity": "day"
+       },
+       {
+        "id": "held_days",
+        "meaning": "days the follower was held unchanged",
+        "display": "371 days",
+        "calc": {
+         "op": "days",
+         "from": {
+          "source_id": "ecb_policy_rates",
+          "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+          "period": "2025-06-11",
+          "vintage": "2026-10-21"
+         },
+         "to": {
+          "source_id": "ecb_policy_rates",
+          "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+          "period": "2026-06-17",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 371.0,
+        "percent": false
+       },
+       {
+        "id": "before_hold_value",
+        "meaning": "ECB deposit facility rate before the hold",
+        "display": "2.25%",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "ecb_policy_rates",
+          "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+          "period": "2025-04-23",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 2.25,
+        "percent": true
+       },
+       {
+        "id": "change_1_value",
+        "meaning": "ECB deposit facility rate after change 1",
+        "display": "2.25%",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "ecb_policy_rates",
+          "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+          "period": "2026-06-17",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 2.25,
+        "percent": true
+       },
+       {
+        "id": "change_1_date",
+        "meaning": "date of change 1 after the hold",
+        "display": "17 June 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "ecb_policy_rates",
+          "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+          "period": "2026-06-17",
+          "vintage": "2026-10-21"
+         }
+        },
+        "date": "2026-06-17",
+        "granularity": "day"
+       },
+       {
+        "id": "change_2_value",
+        "meaning": "ECB deposit facility rate after change 2",
+        "display": "2.50%",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "ecb_policy_rates",
+          "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+          "period": "2026-09-16",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 2.5,
+        "percent": true
+       },
+       {
+        "id": "change_2_date",
+        "meaning": "date of change 2 after the hold",
+        "display": "16 September 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "ecb_policy_rates",
+          "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+          "period": "2026-09-16",
+          "vintage": "2026-10-21"
+         }
+        },
+        "date": "2026-09-16",
+        "granularity": "day"
+       }
+      ]
+     },
+     {
+      "source_id": "worldbank_pinksheet",
+      "licence": "CC BY 4.0",
+      "attribution": "Source: World Bank, Commodity Price Data (The Pink Sheet).",
+      "values": [
+       {
+        "id": "crude_oil_brent_from_value",
+        "meaning": "Crude oil, Brent the month before its move",
+        "display": "71.1",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.CRUDE_OIL_BRENT.WLD.M",
+          "period": "2026-02-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 71.1,
+        "percent": false
+       },
+       {
+        "id": "crude_oil_brent_from_date",
+        "meaning": "the month before the move in Crude oil, Brent",
+        "display": "February 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.CRUDE_OIL_BRENT.WLD.M",
+          "period": "2026-02-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "date": "2026-02-01",
+        "granularity": "month"
+       },
+       {
+        "id": "crude_oil_brent_to_value",
+        "meaning": "Crude oil, Brent after its move",
+        "display": "103.7",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.CRUDE_OIL_BRENT.WLD.M",
+          "period": "2026-03-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 103.7,
+        "percent": false
+       },
+       {
+        "id": "crude_oil_brent_to_date",
+        "meaning": "the month of the move in Crude oil, Brent",
+        "display": "March 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.CRUDE_OIL_BRENT.WLD.M",
+          "period": "2026-03-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "date": "2026-03-01",
+        "granularity": "month"
+       },
+       {
+        "id": "crude_oil_brent_pct",
+        "meaning": "the move in Crude oil, Brent in one month",
+        "display": "+45.9%",
+        "calc": {
+         "op": "pct",
+         "from": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.CRUDE_OIL_BRENT.WLD.M",
+          "period": "2026-02-01",
+          "vintage": "2026-10-21"
+         },
+         "to": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.CRUDE_OIL_BRENT.WLD.M",
+          "period": "2026-03-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 45.850914205344594,
+        "percent": true
+       },
+       {
+        "id": "crude_oil_brent_lag_months",
+        "meaning": "months from the move in Crude oil, Brent to the follower's change",
+        "display": "3 months",
+        "calc": {
+         "op": "months",
+         "from": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.CRUDE_OIL_BRENT.WLD.M",
+          "period": "2026-03-01",
+          "vintage": "2026-10-21"
+         },
+         "to": {
+          "source_id": "ecb_policy_rates",
+          "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+          "period": "2026-06-17",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 3.0,
+        "percent": false
+       },
+       {
+        "id": "natural_gas_europe_from_value",
+        "meaning": "Natural gas, Europe the month before its move",
+        "display": "11.24",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.NATURAL_GAS_EUROPE.WLD.M",
+          "period": "2026-02-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 11.24,
+        "percent": false
+       },
+       {
+        "id": "natural_gas_europe_from_date",
+        "meaning": "the month before the move in Natural gas, Europe",
+        "display": "February 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.NATURAL_GAS_EUROPE.WLD.M",
+          "period": "2026-02-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "date": "2026-02-01",
+        "granularity": "month"
+       },
+       {
+        "id": "natural_gas_europe_to_value",
+        "meaning": "Natural gas, Europe after its move",
+        "display": "17.91",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.NATURAL_GAS_EUROPE.WLD.M",
+          "period": "2026-03-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 17.91,
+        "percent": false
+       },
+       {
+        "id": "natural_gas_europe_to_date",
+        "meaning": "the month of the move in Natural gas, Europe",
+        "display": "March 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.NATURAL_GAS_EUROPE.WLD.M",
+          "period": "2026-03-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "date": "2026-03-01",
+        "granularity": "month"
+       },
+       {
+        "id": "natural_gas_europe_pct",
+        "meaning": "the move in Natural gas, Europe in one month",
+        "display": "+59.3%",
+        "calc": {
+         "op": "pct",
+         "from": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.NATURAL_GAS_EUROPE.WLD.M",
+          "period": "2026-02-01",
+          "vintage": "2026-10-21"
+         },
+         "to": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.NATURAL_GAS_EUROPE.WLD.M",
+          "period": "2026-03-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 59.341637010676166,
+        "percent": true
+       },
+       {
+        "id": "natural_gas_europe_lag_months",
+        "meaning": "months from the move in Natural gas, Europe to the follower's change",
+        "display": "3 months",
+        "calc": {
+         "op": "months",
+         "from": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.NATURAL_GAS_EUROPE.WLD.M",
+          "period": "2026-03-01",
+          "vintage": "2026-10-21"
+         },
+         "to": {
+          "source_id": "ecb_policy_rates",
+          "series_id": "ecb.policy_rates.DFR.LEV.EMU.D",
+          "period": "2026-06-17",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 3.0,
+        "percent": false
+       }
+      ]
+     }
+    ],
+    "matches": [
+     {
+      "text": "March 2026",
+      "figure": "crude_oil_brent_to_date"
+     },
+     {
+      "text": "2026",
+      "figure": "crude_oil_brent_from_date"
+     },
+     {
+      "text": "17 June 2026",
+      "figure": "change_1_date"
+     },
+     {
+      "text": "11 June 2025",
+      "figure": "held_since"
+     },
+     {
+      "text": "16 September 2026",
+      "figure": "change_2_date"
+     },
+     {
+      "text": "February 2026",
+      "figure": "crude_oil_brent_from_date"
+     },
+     {
+      "text": "March 2026",
+      "figure": "crude_oil_brent_to_date"
+     },
+     {
+      "text": "71.1",
+      "figure": "crude_oil_brent_from_value"
+     },
+     {
+      "text": "103.7",
+      "figure": "crude_oil_brent_to_value"
+     },
+     {
+      "text": "+45.9%",
+      "figure": "crude_oil_brent_pct"
+     },
+     {
+      "text": "11.24",
+      "figure": "natural_gas_europe_from_value"
+     },
+     {
+      "text": "17.91",
+      "figure": "natural_gas_europe_to_value"
+     },
+     {
+      "text": "+59.3%",
+      "figure": "natural_gas_europe_pct"
+     },
+     {
+      "text": "3",
+      "figure": "crude_oil_brent_lag_months"
+     },
+     {
+      "text": "2.25%",
+      "figure": "before_hold_value"
+     },
+     {
+      "text": "2.00%",
+      "figure": "held_value"
+     },
+     {
+      "text": "371",
+      "figure": "held_days"
+     },
+     {
+      "text": "2.50%",
+      "figure": "change_2_value"
+     }
+    ]
+   }
+  },
+  {
+   "id": "record:worldbank.pinksheet.COAL_AUSTRALIAN.WLD.M",
+   "fingerprint": "20d4212edcfcae64",
+   "detector": "record",
+   "tag": "Milestone",
+   "headline": "Australian coal reached 147.1 $/mt in September 2026, the highest since September 2023",
+   "body": "The World Bank price for Australian coal was 147.1 $/mt in September 2026, its highest since September 2023. In September 2023 the price stood at 162.5 $/mt.",
+   "caveat": null,
+   "figures_used": [
+    "value",
+    "date",
+    "since_date",
+    "since_value"
+   ],
+   "figures_checked": "figures checked: 8 of 8",
+   "checked": 8,
+   "total": 8,
+   "written_by": "claude-opus-5-5",
+   "sources": [
+    {
+     "source_id": "worldbank_pinksheet",
+     "name": "World Bank Commodity Price Data (The Pink Sheet), monthly prices",
+     "attribution": "Source: World Bank, Commodity Price Data (The Pink Sheet)."
+    }
+   ],
+   "charts": [
+    {
+     "series_id": "worldbank.pinksheet.COAL_AUSTRALIAN.WLD.M",
+     "label": "Coal, Australian",
+     "unit": "$/mt",
+     "source_id": "worldbank_pinksheet",
+     "licence": "CC BY 4.0",
+     "attribution": "Source: World Bank, Commodity Price Data (The Pink Sheet).",
+     "values": [
+      [
+       "2026-08-01",
+       135.2
+      ],
+      [
+       "2026-09-01",
+       147.1
+      ]
+     ]
+    }
+   ],
+   "evidence": {
+    "reads": [
+     {
+      "key": "clean/trade/worldbank__pinksheet/vintage=2026-10-21/part-0.parquet",
+      "sha256": "b2d5d4b85a66ee2e6e896dc5afca72d0d1dba8ff64794a6d4dc352d6dc8b70d2"
+     }
+    ],
+    "figures": [
+     {
+      "source_id": "worldbank_pinksheet",
+      "licence": "CC BY 4.0",
+      "attribution": "Source: World Bank, Commodity Price Data (The Pink Sheet).",
+      "values": [
+       {
+        "id": "value",
+        "meaning": "Coal, Australian, the highest observation in a long time",
+        "display": "147.1",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.COAL_AUSTRALIAN.WLD.M",
+          "period": "2026-09-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 147.1,
+        "percent": false
+       },
+       {
+        "id": "date",
+        "meaning": "date of the highest observation",
+        "display": "September 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.COAL_AUSTRALIAN.WLD.M",
+          "period": "2026-09-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "date": "2026-09-01",
+        "granularity": "month"
+       },
+       {
+        "id": "since_date",
+        "meaning": "the last earlier observation at least as high",
+        "display": "September 2023",
+        "calc": {
+         "op": "since",
+         "ref": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.COAL_AUSTRALIAN.WLD.M",
+          "period": "2026-09-01",
+          "vintage": "2026-10-21"
+         },
+         "direction": "high"
+        },
+        "date": "2023-09-01",
+        "granularity": "month"
+       },
+       {
+        "id": "since_value",
+        "meaning": "Coal, Australian on that earlier date",
+        "display": "162.5",
+        "calc": {
+         "op": "obs",
+         "ref": {
+          "source_id": "worldbank_pinksheet",
+          "series_id": "worldbank.pinksheet.COAL_AUSTRALIAN.WLD.M",
+          "period": "2023-09-01",
+          "vintage": "2026-10-21"
+         }
+        },
+        "number": 162.5,
+        "percent": false
+       }
+      ]
+     }
+    ],
+    "matches": [
+     {
+      "text": "September 2026",
+      "figure": "date"
+     },
+     {
+      "text": "September 2023",
+      "figure": "since_date"
+     },
+     {
+      "text": "147.1",
+      "figure": "value"
+     },
+     {
+      "text": "September 2026",
+      "figure": "date"
+     },
+     {
+      "text": "September 2023",
+      "figure": "since_date"
+     },
+     {
+      "text": "September 2023",
+      "figure": "since_date"
+     },
+     {
+      "text": "147.1",
+      "figure": "value"
+     },
+     {
+      "text": "162.5",
+      "figure": "since_value"
+     }
+    ]
+   }
+  },
+  {
+   "id": "revision:INDPRO",
+   "fingerprint": "61b39667d1b1d4d4",
+   "detector": "revision",
+   "tag": "Revision",
+   "headline": "US industrial production growth for April 2026 revised down to +0.47% from +0.83%",
+   "body": "US industrial production for April 2026 was published on 17 November 2026 at +0.83% monthly growth. The version published on 24 November 2026 shows +0.47%, a revision of -0.35 points.",
+   "caveat": null,
+   "figures_used": [
+    "period",
+    "was",
+    "now",
+    "revision",
+    "older_published",
+    "newer_published"
+   ],
+   "figures_checked": "figures checked: 9 of 9",
+   "checked": 9,
+   "total": 9,
+   "written_by": "claude-opus-5-5",
+   "sources": [
+    {
+     "source_id": "fred_alfred",
+     "name": "ALFRED, every published version of US headline series",
+     "attribution": "Source: U.S. Bureau of Economic Analysis, U.S. Bureau of Labor Statistics and Board of Governors of the Federal Reserve System, via ALFRED, Federal Reserve Bank of St. Louis."
+    }
+   ],
+   "charts": [
+    {
+     "series_id": "fred.alfred.INDPRO.USA.M",
+     "label": "US industrial production, monthly growth",
+     "source_id": "fred_alfred",
+     "licence": "Public domain (US government work)",
+     "attribution": "Source: U.S. Bureau of Economic Analysis, U.S. Bureau of Labor Statistics and Board of Governors of the Federal Reserve System, via ALFRED, Federal Reserve Bank of St. Louis.",
+     "values": {
+      "2026-11-17": [
+       [
+        "2026-03-01",
+        -0.16848976451666609
+       ],
+       [
+        "2026-04-01",
+        0.8288313792100155
+       ],
+       [
+        "2026-05-01",
+        0.11279353616020504
+       ],
+       [
+        "2026-06-01",
+        0.267595004503729
+       ],
+       [
+        "2026-07-01",
+        0.19443065905391244
+       ],
+       [
+        "2026-08-01",
+        -0.06988634986794251
+       ],
+       [
+        "2026-09-01",
+        0.7278695266714097
+       ],
+       [
+        "2026-10-01",
+        -0.43371999637924485
+       ]
+      ],
+      "2026-11-24": [
+       [
+        "2026-03-01",
+        0.1371004783173424
+       ],
+       [
+        "2026-04-01",
+        0.4744991315677405
+       ],
+       [
+        "2026-05-01",
+        0.13656134979282974
+       ],
+       [
+        "2026-06-01",
+        0.201025564438706
+       ],
+       [
+        "2026-07-01",
+        0.2211159343692648
+       ],
+       [
+        "2026-08-01",
+        -0.1406932124819682
+       ],
+       [
+        "2026-09-01",
+        0.6016789399633904
+       ],
+       [
+        "2026-10-01",
+        -0.4250159478371818
+       ]
+      ]
+     }
+    }
+   ],
+   "evidence": {
+    "reads": [
+     {
+      "key": "raw/fred/alfred/series=INDPRO/vintage=2026-11-17/INDPRO_20261117.csv.gz",
+      "sha256": "5ddfce2e63ec04be9ea740da2c63f752d823517adf610acead54d1115fe39e76"
+     },
+     {
+      "key": "raw/fred/alfred/series=INDPRO/vintage=2026-11-24/INDPRO_20261124.csv.gz",
+      "sha256": "1cb97237d4417343763d2d3242fdda88671932a749bb3480efe2b82198f433a7"
+     }
+    ],
+    "figures": [
+     {
+      "source_id": "fred_alfred",
+      "licence": "Public domain (US government work)",
+      "attribution": "Source: U.S. Bureau of Economic Analysis, U.S. Bureau of Labor Statistics and Board of Governors of the Federal Reserve System, via ALFRED, Federal Reserve Bank of St. Louis.",
+      "values": [
+       {
+        "id": "period",
+        "meaning": "the month revised",
+        "display": "April 2026",
+        "calc": {
+         "op": "date",
+         "ref": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.INDPRO.USA.M",
+          "period": "2026-04-01",
+          "vintage": "2026-11-24"
+         }
+        },
+        "date": "2026-04-01",
+        "granularity": "month"
+       },
+       {
+        "id": "was",
+        "meaning": "US industrial production, monthly growth, as published on 17 November 2026",
+        "display": "+0.83%",
+        "calc": {
+         "op": "measure",
+         "measure": "monthly_growth",
+         "ref": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.INDPRO.USA.M",
+          "period": "2026-04-01",
+          "vintage": "2026-11-17"
+         }
+        },
+        "number": 0.8288313792100155,
+        "percent": true
+       },
+       {
+        "id": "now",
+        "meaning": "US industrial production, monthly growth, as published on 24 November 2026",
+        "display": "+0.47%",
+        "calc": {
+         "op": "measure",
+         "measure": "monthly_growth",
+         "ref": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.INDPRO.USA.M",
+          "period": "2026-04-01",
+          "vintage": "2026-11-24"
+         }
+        },
+        "number": 0.4744991315677405,
+        "percent": true
+       },
+       {
+        "id": "revision",
+        "meaning": "the revision, in points",
+        "display": "-0.35 points",
+        "calc": {
+         "op": "revision",
+         "measure": "monthly_growth",
+         "from": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.INDPRO.USA.M",
+          "period": "2026-04-01",
+          "vintage": "2026-11-17"
+         },
+         "to": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.INDPRO.USA.M",
+          "period": "2026-04-01",
+          "vintage": "2026-11-24"
+         }
+        },
+        "number": -0.354332247642275,
+        "percent": false
+       },
+       {
+        "id": "older_published",
+        "meaning": "publication date of the earlier version",
+        "display": "17 November 2026",
+        "calc": {
+         "op": "published",
+         "ref": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.INDPRO.USA.M",
+          "period": "2026-04-01",
+          "vintage": "2026-11-17"
+         }
+        },
+        "date": "2026-11-17",
+        "granularity": "day"
+       },
+       {
+        "id": "newer_published",
+        "meaning": "publication date of the newer version",
+        "display": "24 November 2026",
+        "calc": {
+         "op": "published",
+         "ref": {
+          "source_id": "fred_alfred",
+          "series_id": "fred.alfred.INDPRO.USA.M",
+          "period": "2026-04-01",
+          "vintage": "2026-11-24"
+         }
+        },
+        "date": "2026-11-24",
+        "granularity": "day"
+       }
+      ]
+     }
+    ],
+    "matches": [
+     {
+      "text": "April 2026",
+      "figure": "period"
+     },
+     {
+      "text": "+0.47%",
+      "figure": "now"
+     },
+     {
+      "text": "+0.83%",
+      "figure": "was"
+     },
+     {
+      "text": "17 November 2026",
+      "figure": "older_published"
+     },
+     {
+      "text": "24 November 2026",
+      "figure": "newer_published"
+     },
+     {
+      "text": "April 2026",
+      "figure": "period"
+     },
+     {
+      "text": "+0.83%",
+      "figure": "was"
+     },
+     {
+      "text": "+0.47%",
+      "figure": "now"
+     },
+     {
+      "text": "-0.35",
+      "figure": "revision"
+     }
+    ]
+   }
+  }
+ ],
+ "dropped": [],
+ "flagship": {
+  "series_id": "fred.alfred.GDPC1.USA.Q",
+  "measure": "annualised growth over the previous quarter, percent",
+  "publications": 421,
+  "source_id": "fred_alfred",
+  "licence": "Public domain (US government work)",
+  "attribution": "Source: U.S. Bureau of Economic Analysis, U.S. Bureau of Labor Statistics and Board of Governors of the Federal Reserve System, via ALFRED, Federal Reserve Bank of St. Louis.",
+  "values": [
+   {
+    "quarter": "2008-01-01",
+    "growth_by_publication": [
+     [
+      "2008-04-30",
+      0.5974
+     ],
+     [
+      "2008-05-29",
+      0.9006
+     ],
+     [
+      "2008-06-26",
+      0.9593
+     ],
+     [
+      "2008-07-31",
+      0.8737
+     ],
+     [
+      "2008-08-28",
+      0.8737
+     ],
+     [
+      "2008-09-26",
+      0.8737
+     ],
+     [
+      "2008-10-30",
+      0.8737
+     ],
+     [
+      "2008-11-25",
+      0.8737
+     ],
+     [
+      "2008-12-23",
+      0.8737
+     ],
+     [
+      "2009-01-30",
+      0.8737
+     ],
+     [
+      "2009-02-27",
+      0.8737
+     ],
+     [
+      "2009-03-26",
+      0.8737
+     ],
+     [
+      "2009-04-29",
+      0.8737
+     ],
+     [
+      "2009-05-29",
+      0.8737
+     ],
+     [
+      "2009-06-25",
+      0.8737
+     ],
+     [
+      "2009-07-31",
+      -0.7239
+     ],
+     [
+      "2009-08-27",
+      -0.7239
+     ],
+     [
+      "2009-09-30",
+      -0.7239
+     ],
+     [
+      "2009-10-29",
+      -0.7239
+     ],
+     [
+      "2009-11-24",
+      -0.7239
+     ],
+     [
+      "2009-12-22",
+      -0.7239
+     ],
+     [
+      "2010-01-29",
+      -0.7239
+     ],
+     [
+      "2010-02-26",
+      -0.7239
+     ],
+     [
+      "2010-03-26",
+      -0.7239
+     ],
+     [
+      "2010-04-30",
+      -0.7239
+     ],
+     [
+      "2010-05-27",
+      -0.7239
+     ],
+     [
+      "2010-06-25",
+      -0.7239
+     ],
+     [
+      "2010-07-30",
+      -0.7254
+     ],
+     [
+      "2010-08-27",
+      -0.7254
+     ],
+     [
+      "2010-09-30",
+      -0.7254
+     ],
+     [
+      "2010-10-29",
+      -0.7254
+     ],
+     [
+      "2010-11-23",
+      -0.7254
+     ],
+     [
+      "2010-12-22",
+      -0.7254
+     ],
+     [
+      "2011-01-28",
+      -0.7254
+     ],
+     [
+      "2011-02-25",
+      -0.7254
+     ],
+     [
+      "2011-03-25",
+      -0.7254
+     ],
+     [
+      "2011-04-28",
+      -0.7254
+     ],
+     [
+      "2011-05-26",
+      -0.7254
+     ],
+     [
+      "2011-06-24",
+      -0.7254
+     ],
+     [
+      "2011-07-29",
+      -1.7652
+     ],
+     [
+      "2011-08-26",
+      -1.7652
+     ],
+     [
+      "2011-09-29",
+      -1.7652
+     ],
+     [
+      "2011-10-27",
+      -1.7652
+     ],
+     [
+      "2011-11-22",
+      -1.7652
+     ],
+     [
+      "2011-12-22",
+      -1.7652
+     ],
+     [
+      "2012-01-27",
+      -1.7652
+     ],
+     [
+      "2012-02-29",
+      -1.7652
+     ],
+     [
+      "2012-03-29",
+      -1.7652
+     ],
+     [
+      "2012-04-27",
+      -1.7652
+     ],
+     [
+      "2012-05-31",
+      -1.7652
+     ],
+     [
+      "2012-06-28",
+      -1.7652
+     ],
+     [
+      "2012-07-27",
+      -1.7652
+     ],
+     [
+      "2012-08-29",
+      -1.7652
+     ],
+     [
+      "2012-09-27",
+      -1.7652
+     ],
+     [
+      "2012-10-26",
+      -1.7652
+     ],
+     [
+      "2012-11-29",
+      -1.7652
+     ],
+     [
+      "2012-12-20",
+      -1.7652
+     ],
+     [
+      "2013-01-30",
+      -1.7652
+     ],
+     [
+      "2013-02-28",
+      -1.7652
+     ],
+     [
+      "2013-03-28",
+      -1.7652
+     ],
+     [
+      "2013-04-26",
+      -1.7652
+     ],
+     [
+      "2013-05-30",
+      -1.7652
+     ],
+     [
+      "2013-06-26",
+      -1.7652
+     ],
+     [
+      "2013-07-31",
+      -2.6591
+     ],
+     [
+      "2013-08-29",
+      -2.6591
+     ],
+     [
+      "2013-09-26",
+      -2.6591
+     ],
+     [
+      "2013-11-07",
+      -2.6591
+     ],
+     [
+      "2013-12-05",
+      -2.6591
+     ],
+     [
+      "2013-12-20",
+      -2.6591
+     ],
+     [
+      "2014-01-30",
+      -2.6591
+     ],
+     [
+      "2014-02-28",
+      -2.6591
+     ],
+     [
+      "2014-03-27",
+      -2.6591
+     ],
+     [
+      "2014-04-30",
+      -2.6591
+     ],
+     [
+      "2014-05-29",
+      -2.6591
+     ],
+     [
+      "2014-06-25",
+      -2.6591
+     ],
+     [
+      "2014-07-30",
+      -2.7017
+     ],
+     [
+      "2014-08-28",
+      -2.7017
+     ],
+     [
+      "2014-09-26",
+      -2.7017
+     ],
+     [
+      "2014-10-30",
+      -2.7017
+     ],
+     [
+      "2014-11-25",
+      -2.7017
+     ],
+     [
+      "2014-12-23",
+      -2.7017
+     ],
+     [
+      "2015-01-30",
+      -2.7017
+     ],
+     [
+      "2015-02-27",
+      -2.7017
+     ],
+     [
+      "2015-03-27",
+      -2.7017
+     ],
+     [
+      "2015-04-29",
+      -2.7017
+     ],
+     [
+      "2015-05-29",
+      -2.7017
+     ],
+     [
+      "2015-06-24",
+      -2.7017
+     ],
+     [
+      "2015-07-30",
+      -2.7017
+     ],
+     [
+      "2015-08-27",
+      -2.7017
+     ],
+     [
+      "2015-09-25",
+      -2.7017
+     ],
+     [
+      "2015-10-29",
+      -2.7017
+     ],
+     [
+      "2015-11-24",
+      -2.7017
+     ],
+     [
+      "2015-12-22",
+      -2.7017
+     ],
+     [
+      "2016-01-29",
+      -2.7017
+     ],
+     [
+      "2016-02-26",
+      -2.7017
+     ],
+     [
+      "2016-03-25",
+      -2.7017
+     ],
+     [
+      "2016-04-28",
+      -2.7017
+     ],
+     [
+      "2016-05-27",
+      -2.7017
+     ],
+     [
+      "2016-06-28",
+      -2.7017
+     ],
+     [
+      "2016-07-29",
+      -2.7017
+     ],
+     [
+      "2016-08-26",
+      -2.7017
+     ],
+     [
+      "2016-09-29",
+      -2.7017
+     ],
+     [
+      "2016-10-28",
+      -2.7017
+     ],
+     [
+      "2016-11-29",
+      -2.7017
+     ],
+     [
+      "2016-12-22",
+      -2.7017
+     ],
+     [
+      "2017-01-27",
+      -2.7017
+     ],
+     [
+      "2017-02-28",
+      -2.7017
+     ],
+     [
+      "2017-03-30",
+      -2.7017
+     ],
+     [
+      "2017-04-28",
+      -2.7017
+     ],
+     [
+      "2017-05-26",
+      -2.7017
+     ],
+     [
+      "2017-06-29",
+      -2.7017
+     ],
+     [
+      "2017-07-28",
+      -2.7017
+     ],
+     [
+      "2017-08-30",
+      -2.7017
+     ],
+     [
+      "2017-09-28",
+      -2.7017
+     ],
+     [
+      "2017-10-27",
+      -2.7026
+     ],
+     [
+      "2017-11-29",
+      -2.7026
+     ],
+     [
+      "2017-12-21",
+      -2.7026
+     ],
+     [
+      "2018-01-26",
+      -2.7026
+     ],
+     [
+      "2018-02-28",
+      -2.7026
+     ],
+     [
+      "2018-03-28",
+      -2.7026
+     ],
+     [
+      "2018-04-27",
+      -2.7026
+     ],
+     [
+      "2018-05-30",
+      -2.7026
+     ],
+     [
+      "2018-06-28",
+      -2.7026
+     ],
+     [
+      "2018-07-27",
+      -2.2791
+     ],
+     [
+      "2018-08-29",
+      -2.2791
+     ],
+     [
+      "2018-09-27",
+      -2.2791
+     ],
+     [
+      "2018-10-26",
+      -2.2791
+     ],
+     [
+      "2018-11-28",
+      -2.2791
+     ],
+     [
+      "2018-12-21",
+      -2.2791
+     ],
+     [
+      "2019-02-28",
+      -2.2791
+     ],
+     [
+      "2019-03-28",
+      -2.2791
+     ],
+     [
+      "2019-04-26",
+      -2.2791
+     ],
+     [
+      "2019-05-30",
+      -2.2791
+     ],
+     [
+      "2019-06-27",
+      -2.2791
+     ],
+     [
+      "2019-07-26",
+      -2.2791
+     ],
+     [
+      "2019-08-29",
+      -2.2791
+     ],
+     [
+      "2019-09-26",
+      -2.2791
+     ],
+     [
+      "2019-10-30",
+      -2.2791
+     ],
+     [
+      "2019-11-27",
+      -2.2791
+     ],
+     [
+      "2019-12-20",
+      -2.2791
+     ],
+     [
+      "2020-01-30",
+      -2.2791
+     ],
+     [
+      "2020-02-27",
+      -2.2791
+     ],
+     [
+      "2020-03-26",
+      -2.2791
+     ],
+     [
+      "2020-04-29",
+      -2.2791
+     ],
+     [
+      "2020-05-28",
+      -2.2791
+     ],
+     [
+      "2020-06-25",
+      -2.2791
+     ],
+     [
+      "2020-07-30",
+      -2.2791
+     ],
+     [
+      "2020-08-27",
+      -2.2791
+     ],
+     [
+      "2020-09-30",
+      -2.2791
+     ],
+     [
+      "2020-10-29",
+      -2.2791
+     ],
+     [
+      "2020-11-25",
+      -2.2791
+     ],
+     [
+      "2020-12-22",
+      -2.2791
+     ],
+     [
+      "2021-01-28",
+      -2.2791
+     ],
+     [
+      "2021-02-25",
+      -2.2791
+     ],
+     [
+      "2021-03-25",
+      -2.2791
+     ],
+     [
+      "2021-04-29",
+      -2.2791
+     ],
+     [
+      "2021-05-27",
+      -2.2791
+     ],
+     [
+      "2021-06-24",
+      -2.2791
+     ],
+     [
+      "2021-07-29",
+      -1.6198
+     ],
+     [
+      "2021-08-26",
+      -1.6198
+     ],
+     [
+      "2021-09-30",
+      -1.6198
+     ],
+     [
+      "2021-10-28",
+      -1.6198
+     ],
+     [
+      "2021-11-24",
+      -1.6198
+     ],
+     [
+      "2021-12-22",
+      -1.6198
+     ],
+     [
+      "2022-01-27",
+      -1.6198
+     ],
+     [
+      "2022-02-24",
+      -1.6198
+     ],
+     [
+      "2022-03-30",
+      -1.6198
+     ],
+     [
+      "2022-04-28",
+      -1.6198
+     ],
+     [
+      "2022-05-26",
+      -1.6198
+     ],
+     [
+      "2022-06-29",
+      -1.6198
+     ],
+     [
+      "2022-07-28",
+      -1.6198
+     ],
+     [
+      "2022-08-25",
+      -1.6198
+     ],
+     [
+      "2022-09-29",
+      -1.6198
+     ],
+     [
+      "2022-10-27",
+      -1.6198
+     ],
+     [
+      "2022-11-30",
+      -1.6198
+     ],
+     [
+      "2022-12-22",
+      -1.6198
+     ],
+     [
+      "2023-01-26",
+      -1.6198
+     ],
+     [
+      "2023-02-23",
+      -1.6198
+     ],
+     [
+      "2023-03-30",
+      -1.6198
+     ],
+     [
+      "2023-04-27",
+      -1.6198
+     ],
+     [
+      "2023-05-25",
+      -1.6198
+     ],
+     [
+      "2023-06-29",
+      -1.6198
+     ],
+     [
+      "2023-07-27",
+      -1.6198
+     ],
+     [
+      "2023-08-30",
+      -1.6198
+     ],
+     [
+      "2023-09-28",
+      -1.6962
+     ],
+     [
+      "2023-10-26",
+      -1.6962
+     ],
+     [
+      "2023-11-29",
+      -1.6962
+     ],
+     [
+      "2023-12-21",
+      -1.6962
+     ],
+     [
+      "2024-01-25",
+      -1.6962
+     ],
+     [
+      "2024-02-28",
+      -1.6962
+     ],
+     [
+      "2024-03-28",
+      -1.6962
+     ],
+     [
+      "2024-04-25",
+      -1.6962
+     ],
+     [
+      "2024-05-30",
+      -1.6962
+     ],
+     [
+      "2024-06-27",
+      -1.6962
+     ],
+     [
+      "2024-07-25",
+      -1.6962
+     ],
+     [
+      "2024-08-29",
+      -1.6962
+     ],
+     [
+      "2024-09-26",
+      -1.6962
+     ],
+     [
+      "2024-10-30",
+      -1.6962
+     ],
+     [
+      "2024-11-27",
+      -1.6962
+     ],
+     [
+      "2024-12-19",
+      -1.6962
+     ],
+     [
+      "2025-01-30",
+      -1.6962
+     ],
+     [
+      "2025-02-27",
+      -1.6962
+     ],
+     [
+      "2025-03-27",
+      -1.6962
+     ],
+     [
+      "2025-04-30",
+      -1.6962
+     ],
+     [
+      "2025-05-29",
+      -1.6962
+     ],
+     [
+      "2025-06-26",
+      -1.6962
+     ],
+     [
+      "2025-07-30",
+      -1.6962
+     ],
+     [
+      "2025-08-28",
+      -1.6962
+     ],
+     [
+      "2025-09-25",
+      -1.6962
+     ],
+     [
+      "2025-12-23",
+      -1.6962
+     ],
+     [
+      "2026-01-22",
+      -1.6962
+     ],
+     [
+      "2026-02-20",
+      -1.6962
+     ],
+     [
+      "2026-03-13",
+      -1.6962
+     ],
+     [
+      "2026-04-09",
+      -1.6962
+     ],
+     [
+      "2026-04-30",
+      -1.6962
+     ],
+     [
+      "2026-05-28",
+      -1.6962
+     ],
+     [
+      "2026-06-25",
+      -1.6962
+     ],
+     [
+      "2026-07-30",
+      -1.6962
+     ],
+     [
+      "2026-08-26",
+      -1.6962
+     ],
+     [
+      "2026-09-30",
+      -1.6962
+     ],
+     [
+      "2026-10-29",
+      -1.6962
+     ],
+     [
+      "2026-11-25",
+      -1.6962
+     ]
+    ]
+   },
+   {
+    "quarter": "2008-04-01",
+    "growth_by_publication": [
+     [
+      "2008-07-31",
+      1.8886
+     ],
+     [
+      "2008-08-28",
+      3.2784
+     ],
+     [
+      "2008-09-26",
+      2.8253
+     ],
+     [
+      "2008-10-30",
+      2.8253
+     ],
+     [
+      "2008-11-25",
+      2.8253
+     ],
+     [
+      "2008-12-23",
+      2.8253
+     ],
+     [
+      "2009-01-30",
+      2.8253
+     ],
+     [
+      "2009-02-27",
+      2.8253
+     ],
+     [
+      "2009-03-26",
+      2.8253
+     ],
+     [
+      "2009-04-29",
+      2.8253
+     ],
+     [
+      "2009-05-29",
+      2.8253
+     ],
+     [
+      "2009-06-25",
+      2.8253
+     ],
+     [
+      "2009-07-31",
+      1.4562
+     ],
+     [
+      "2009-08-27",
+      1.4562
+     ],
+     [
+      "2009-09-30",
+      1.4562
+     ],
+     [
+      "2009-10-29",
+      1.4562
+     ],
+     [
+      "2009-11-24",
+      1.4562
+     ],
+     [
+      "2009-12-22",
+      1.4562
+     ],
+     [
+      "2010-01-29",
+      1.4562
+     ],
+     [
+      "2010-02-26",
+      1.4562
+     ],
+     [
+      "2010-03-26",
+      1.4562
+     ],
+     [
+      "2010-04-30",
+      1.4562
+     ],
+     [
+      "2010-05-27",
+      1.4562
+     ],
+     [
+      "2010-06-25",
+      1.4562
+     ],
+     [
+      "2010-07-30",
+      0.5951
+     ],
+     [
+      "2010-08-27",
+      0.5951
+     ],
+     [
+      "2010-09-30",
+      0.5951
+     ],
+     [
+      "2010-10-29",
+      0.5951
+     ],
+     [
+      "2010-11-23",
+      0.5951
+     ],
+     [
+      "2010-12-22",
+      0.5951
+     ],
+     [
+      "2011-01-28",
+      0.5951
+     ],
+     [
+      "2011-02-25",
+      0.5951
+     ],
+     [
+      "2011-03-25",
+      0.5951
+     ],
+     [
+      "2011-04-28",
+      0.5951
+     ],
+     [
+      "2011-05-26",
+      0.5951
+     ],
+     [
+      "2011-06-24",
+      0.5951
+     ],
+     [
+      "2011-07-29",
+      1.3241
+     ],
+     [
+      "2011-08-26",
+      1.3241
+     ],
+     [
+      "2011-09-29",
+      1.3241
+     ],
+     [
+      "2011-10-27",
+      1.3241
+     ],
+     [
+      "2011-11-22",
+      1.3241
+     ],
+     [
+      "2011-12-22",
+      1.3241
+     ],
+     [
+      "2012-01-27",
+      1.3241
+     ],
+     [
+      "2012-02-29",
+      1.3241
+     ],
+     [
+      "2012-03-29",
+      1.3241
+     ],
+     [
+      "2012-04-27",
+      1.3241
+     ],
+     [
+      "2012-05-31",
+      1.3241
+     ],
+     [
+      "2012-06-28",
+      1.3241
+     ],
+     [
+      "2012-07-27",
+      1.3241
+     ],
+     [
+      "2012-08-29",
+      1.3241
+     ],
+     [
+      "2012-09-27",
+      1.3241
+     ],
+     [
+      "2012-10-26",
+      1.3241
+     ],
+     [
+      "2012-11-29",
+      1.3241
+     ],
+     [
+      "2012-12-20",
+      1.3241
+     ],
+     [
+      "2013-01-30",
+      1.3241
+     ],
+     [
+      "2013-02-28",
+      1.3241
+     ],
+     [
+      "2013-03-28",
+      1.3241
+     ],
+     [
+      "2013-04-26",
+      1.3241
+     ],
+     [
+      "2013-05-30",
+      1.3241
+     ],
+     [
+      "2013-06-26",
+      1.3241
+     ],
+     [
+      "2013-07-31",
+      1.9966
+     ],
+     [
+      "2013-08-29",
+      1.9966
+     ],
+     [
+      "2013-09-26",
+      1.9966
+     ],
+     [
+      "2013-11-07",
+      1.9966
+     ],
+     [
+      "2013-12-05",
+      1.9966
+     ],
+     [
+      "2013-12-20",
+      1.9966
+     ],
+     [
+      "2014-01-30",
+      1.9966
+     ],
+     [
+      "2014-02-28",
+      1.9966
+     ],
+     [
+      "2014-03-27",
+      1.9966
+     ],
+     [
+      "2014-04-30",
+      1.9966
+     ],
+     [
+      "2014-05-29",
+      1.9966
+     ],
+     [
+      "2014-06-25",
+      1.9966
+     ],
+     [
+      "2014-07-30",
+      2.0001
+     ],
+     [
+      "2014-08-28",
+      2.0001
+     ],
+     [
+      "2014-09-26",
+      2.0001
+     ],
+     [
+      "2014-10-30",
+      2.0001
+     ],
+     [
+      "2014-11-25",
+      2.0001
+     ],
+     [
+      "2014-12-23",
+      2.0001
+     ],
+     [
+      "2015-01-30",
+      2.0001
+     ],
+     [
+      "2015-02-27",
+      2.0001
+     ],
+     [
+      "2015-03-27",
+      2.0001
+     ],
+     [
+      "2015-04-29",
+      2.0001
+     ],
+     [
+      "2015-05-29",
+      2.0001
+     ],
+     [
+      "2015-06-24",
+      2.0001
+     ],
+     [
+      "2015-07-30",
+      2.0001
+     ],
+     [
+      "2015-08-27",
+      2.0001
+     ],
+     [
+      "2015-09-25",
+      2.0001
+     ],
+     [
+      "2015-10-29",
+      2.0001
+     ],
+     [
+      "2015-11-24",
+      2.0001
+     ],
+     [
+      "2015-12-22",
+      2.0001
+     ],
+     [
+      "2016-01-29",
+      2.0001
+     ],
+     [
+      "2016-02-26",
+      2.0001
+     ],
+     [
+      "2016-03-25",
+      2.0001
+     ],
+     [
+      "2016-04-28",
+      2.0001
+     ],
+     [
+      "2016-05-27",
+      2.0001
+     ],
+     [
+      "2016-06-28",
+      2.0001
+     ],
+     [
+      "2016-07-29",
+      2.0001
+     ],
+     [
+      "2016-08-26",
+      2.0001
+     ],
+     [
+      "2016-09-29",
+      2.0001
+     ],
+     [
+      "2016-10-28",
+      2.0001
+     ],
+     [
+      "2016-11-29",
+      2.0001
+     ],
+     [
+      "2016-12-22",
+      2.0001
+     ],
+     [
+      "2017-01-27",
+      2.0001
+     ],
+     [
+      "2017-02-28",
+      2.0001
+     ],
+     [
+      "2017-03-30",
+      2.0001
+     ],
+     [
+      "2017-04-28",
+      2.0001
+     ],
+     [
+      "2017-05-26",
+      2.0001
+     ],
+     [
+      "2017-06-29",
+      2.0001
+     ],
+     [
+      "2017-07-28",
+      2.0001
+     ],
+     [
+      "2017-08-30",
+      2.0001
+     ],
+     [
+      "2017-09-28",
+      2.0001
+     ],
+     [
+      "2017-10-27",
+      2.0003
+     ],
+     [
+      "2017-11-29",
+      2.0003
+     ],
+     [
+      "2017-12-21",
+      2.0003
+     ],
+     [
+      "2018-01-26",
+      2.0003
+     ],
+     [
+      "2018-02-28",
+      2.0003
+     ],
+     [
+      "2018-03-28",
+      2.0003
+     ],
+     [
+      "2018-04-27",
+      2.0003
+     ],
+     [
+      "2018-05-30",
+      2.0003
+     ],
+     [
+      "2018-06-28",
+      2.0003
+     ],
+     [
+      "2018-07-27",
+      2.0816
+     ],
+     [
+      "2018-08-29",
+      2.0816
+     ],
+     [
+      "2018-09-27",
+      2.0816
+     ],
+     [
+      "2018-10-26",
+      2.0816
+     ],
+     [
+      "2018-11-28",
+      2.0816
+     ],
+     [
+      "2018-12-21",
+      2.0816
+     ],
+     [
+      "2019-02-28",
+      2.0816
+     ],
+     [
+      "2019-03-28",
+      2.0816
+     ],
+     [
+      "2019-04-26",
+      2.0816
+     ],
+     [
+      "2019-05-30",
+      2.0816
+     ],
+     [
+      "2019-06-27",
+      2.0816
+     ],
+     [
+      "2019-07-26",
+      2.0816
+     ],
+     [
+      "2019-08-29",
+      2.0816
+     ],
+     [
+      "2019-09-26",
+      2.0816
+     ],
+     [
+      "2019-10-30",
+      2.0816
+     ],
+     [
+      "2019-11-27",
+      2.0816
+     ],
+     [
+      "2019-12-20",
+      2.0816
+     ],
+     [
+      "2020-01-30",
+      2.0816
+     ],
+     [
+      "2020-02-27",
+      2.0816
+     ],
+     [
+      "2020-03-26",
+      2.0816
+     ],
+     [
+      "2020-04-29",
+      2.0816
+     ],
+     [
+      "2020-05-28",
+      2.0816
+     ],
+     [
+      "2020-06-25",
+      2.0816
+     ],
+     [
+      "2020-07-30",
+      2.0816
+     ],
+     [
+      "2020-08-27",
+      2.0816
+     ],
+     [
+      "2020-09-30",
+      2.0816
+     ],
+     [
+      "2020-10-29",
+      2.0816
+     ],
+     [
+      "2020-11-25",
+      2.0816
+     ],
+     [
+      "2020-12-22",
+      2.0816
+     ],
+     [
+      "2021-01-28",
+      2.0816
+     ],
+     [
+      "2021-02-25",
+      2.0816
+     ],
+     [
+      "2021-03-25",
+      2.0816
+     ],
+     [
+      "2021-04-29",
+      2.0816
+     ],
+     [
+      "2021-05-27",
+      2.0816
+     ],
+     [
+      "2021-06-24",
+      2.0816
+     ],
+     [
+      "2021-07-29",
+      2.3089
+     ],
+     [
+      "2021-08-26",
+      2.3089
+     ],
+     [
+      "2021-09-30",
+      2.3089
+     ],
+     [
+      "2021-10-28",
+      2.3089
+     ],
+     [
+      "2021-11-24",
+      2.3089
+     ],
+     [
+      "2021-12-22",
+      2.3089
+     ],
+     [
+      "2022-01-27",
+      2.3089
+     ],
+     [
+      "2022-02-24",
+      2.3089
+     ],
+     [
+      "2022-03-30",
+      2.3089
+     ],
+     [
+      "2022-04-28",
+      2.3089
+     ],
+     [
+      "2022-05-26",
+      2.3089
+     ],
+     [
+      "2022-06-29",
+      2.3089
+     ],
+     [
+      "2022-07-28",
+      2.3089
+     ],
+     [
+      "2022-08-25",
+      2.3089
+     ],
+     [
+      "2022-09-29",
+      2.3089
+     ],
+     [
+      "2022-10-27",
+      2.3089
+     ],
+     [
+      "2022-11-30",
+      2.3089
+     ],
+     [
+      "2022-12-22",
+      2.3089
+     ],
+     [
+      "2023-01-26",
+      2.3089
+     ],
+     [
+      "2023-02-23",
+      2.3089
+     ],
+     [
+      "2023-03-30",
+      2.3089
+     ],
+     [
+      "2023-04-27",
+      2.3089
+     ],
+     [
+      "2023-05-25",
+      2.3089
+     ],
+     [
+      "2023-06-29",
+      2.3089
+     ],
+     [
+      "2023-07-27",
+      2.3089
+     ],
+     [
+      "2023-08-30",
+      2.3089
+     ],
+     [
+      "2023-09-28",
+      2.4031
+     ],
+     [
+      "2023-10-26",
+      2.4031
+     ],
+     [
+      "2023-11-29",
+      2.4031
+     ],
+     [
+      "2023-12-21",
+      2.4031
+     ],
+     [
+      "2024-01-25",
+      2.4031
+     ],
+     [
+      "2024-02-28",
+      2.4031
+     ],
+     [
+      "2024-03-28",
+      2.4031
+     ],
+     [
+      "2024-04-25",
+      2.4031
+     ],
+     [
+      "2024-05-30",
+      2.4031
+     ],
+     [
+      "2024-06-27",
+      2.4031
+     ],
+     [
+      "2024-07-25",
+      2.4031
+     ],
+     [
+      "2024-08-29",
+      2.4031
+     ],
+     [
+      "2024-09-26",
+      2.4031
+     ],
+     [
+      "2024-10-30",
+      2.4031
+     ],
+     [
+      "2024-11-27",
+      2.4031
+     ],
+     [
+      "2024-12-19",
+      2.4031
+     ],
+     [
+      "2025-01-30",
+      2.4031
+     ],
+     [
+      "2025-02-27",
+      2.4031
+     ],
+     [
+      "2025-03-27",
+      2.4031
+     ],
+     [
+      "2025-04-30",
+      2.4031
+     ],
+     [
+      "2025-05-29",
+      2.4031
+     ],
+     [
+      "2025-06-26",
+      2.4031
+     ],
+     [
+      "2025-07-30",
+      2.4031
+     ],
+     [
+      "2025-08-28",
+      2.4031
+     ],
+     [
+      "2025-09-25",
+      2.4031
+     ],
+     [
+      "2025-12-23",
+      2.4031
+     ],
+     [
+      "2026-01-22",
+      2.4031
+     ],
+     [
+      "2026-02-20",
+      2.4031
+     ],
+     [
+      "2026-03-13",
+      2.4031
+     ],
+     [
+      "2026-04-09",
+      2.4031
+     ],
+     [
+      "2026-04-30",
+      2.4031
+     ],
+     [
+      "2026-05-28",
+      2.4031
+     ],
+     [
+      "2026-06-25",
+      2.4031
+     ],
+     [
+      "2026-07-30",
+      2.4031
+     ],
+     [
+      "2026-08-26",
+      2.4031
+     ],
+     [
+      "2026-09-30",
+      2.4031
+     ],
+     [
+      "2026-10-29",
+      2.4031
+     ],
+     [
+      "2026-11-25",
+      2.4031
+     ]
+    ]
+   },
+   {
+    "quarter": "2008-07-01",
+    "growth_by_publication": [
+     [
+      "2008-10-30",
+      -0.2522
+     ],
+     [
+      "2008-11-25",
+      -0.514
+     ],
+     [
+      "2008-12-23",
+      -0.5106
+     ],
+     [
+      "2009-01-30",
+      -0.5106
+     ],
+     [
+      "2009-02-27",
+      -0.5106
+     ],
+     [
+      "2009-03-26",
+      -0.5106
+     ],
+     [
+      "2009-04-29",
+      -0.5106
+     ],
+     [
+      "2009-05-29",
+      -0.5106
+     ],
+     [
+      "2009-06-25",
+      -0.5106
+     ],
+     [
+      "2009-07-31",
+      -2.6771
+     ],
+     [
+      "2009-08-27",
+      -2.6771
+     ],
+     [
+      "2009-09-30",
+      -2.6771
+     ],
+     [
+      "2009-10-29",
+      -2.6771
+     ],
+     [
+      "2009-11-24",
+      -2.6771
+     ],
+     [
+      "2009-12-22",
+      -2.6771
+     ],
+     [
+      "2010-01-29",
+      -2.6771
+     ],
+     [
+      "2010-02-26",
+      -2.6771
+     ],
+     [
+      "2010-03-26",
+      -2.6771
+     ],
+     [
+      "2010-04-30",
+      -2.6771
+     ],
+     [
+      "2010-05-27",
+      -2.6771
+     ],
+     [
+      "2010-06-25",
+      -2.6771
+     ],
+     [
+      "2010-07-30",
+      -3.9959
+     ],
+     [
+      "2010-08-27",
+      -3.9959
+     ],
+     [
+      "2010-09-30",
+      -3.9959
+     ],
+     [
+      "2010-10-29",
+      -3.9959
+     ],
+     [
+      "2010-11-23",
+      -3.9959
+     ],
+     [
+      "2010-12-22",
+      -3.9959
+     ],
+     [
+      "2011-01-28",
+      -3.9959
+     ],
+     [
+      "2011-02-25",
+      -3.9959
+     ],
+     [
+      "2011-03-25",
+      -3.9959
+     ],
+     [
+      "2011-04-28",
+      -3.9959
+     ],
+     [
+      "2011-05-26",
+      -3.9959
+     ],
+     [
+      "2011-06-24",
+      -3.9959
+     ],
+     [
+      "2011-07-29",
+      -3.6629
+     ],
+     [
+      "2011-08-26",
+      -3.6629
+     ],
+     [
+      "2011-09-29",
+      -3.6629
+     ],
+     [
+      "2011-10-27",
+      -3.6629
+     ],
+     [
+      "2011-11-22",
+      -3.6629
+     ],
+     [
+      "2011-12-22",
+      -3.6629
+     ],
+     [
+      "2012-01-27",
+      -3.6629
+     ],
+     [
+      "2012-02-29",
+      -3.6629
+     ],
+     [
+      "2012-03-29",
+      -3.6629
+     ],
+     [
+      "2012-04-27",
+      -3.6629
+     ],
+     [
+      "2012-05-31",
+      -3.6629
+     ],
+     [
+      "2012-06-28",
+      -3.6629
+     ],
+     [
+      "2012-07-27",
+      -3.6629
+     ],
+     [
+      "2012-08-29",
+      -3.6629
+     ],
+     [
+      "2012-09-27",
+      -3.6629
+     ],
+     [
+      "2012-10-26",
+      -3.6629
+     ],
+     [
+      "2012-11-29",
+      -3.6629
+     ],
+     [
+      "2012-12-20",
+      -3.6629
+     ],
+     [
+      "2013-01-30",
+      -3.6629
+     ],
+     [
+      "2013-02-28",
+      -3.6629
+     ],
+     [
+      "2013-03-28",
+      -3.6629
+     ],
+     [
+      "2013-04-26",
+      -3.6629
+     ],
+     [
+      "2013-05-30",
+      -3.6629
+     ],
+     [
+      "2013-06-26",
+      -3.6629
+     ],
+     [
+      "2013-07-31",
+      -1.9654
+     ],
+     [
+      "2013-08-29",
+      -1.9654
+     ],
+     [
+      "2013-09-26",
+      -1.9654
+     ],
+     [
+      "2013-11-07",
+      -1.9654
+     ],
+     [
+      "2013-12-05",
+      -1.9654
+     ],
+     [
+      "2013-12-20",
+      -1.9654
+     ],
+     [
+      "2014-01-30",
+      -1.9654
+     ],
+     [
+      "2014-02-28",
+      -1.9654
+     ],
+     [
+      "2014-03-27",
+      -1.9654
+     ],
+     [
+      "2014-04-30",
+      -1.9654
+     ],
+     [
+      "2014-05-29",
+      -1.9654
+     ],
+     [
+      "2014-06-25",
+      -1.9654
+     ],
+     [
+      "2014-07-30",
+      -1.9056
+     ],
+     [
+      "2014-08-28",
+      -1.9056
+     ],
+     [
+      "2014-09-26",
+      -1.9056
+     ],
+     [
+      "2014-10-30",
+      -1.9056
+     ],
+     [
+      "2014-11-25",
+      -1.9056
+     ],
+     [
+      "2014-12-23",
+      -1.9056
+     ],
+     [
+      "2015-01-30",
+      -1.9056
+     ],
+     [
+      "2015-02-27",
+      -1.9056
+     ],
+     [
+      "2015-03-27",
+      -1.9056
+     ],
+     [
+      "2015-04-29",
+      -1.9056
+     ],
+     [
+      "2015-05-29",
+      -1.9056
+     ],
+     [
+      "2015-06-24",
+      -1.9056
+     ],
+     [
+      "2015-07-30",
+      -1.9056
+     ],
+     [
+      "2015-08-27",
+      -1.9056
+     ],
+     [
+      "2015-09-25",
+      -1.9056
+     ],
+     [
+      "2015-10-29",
+      -1.9056
+     ],
+     [
+      "2015-11-24",
+      -1.9056
+     ],
+     [
+      "2015-12-22",
+      -1.9056
+     ],
+     [
+      "2016-01-29",
+      -1.9056
+     ],
+     [
+      "2016-02-26",
+      -1.9056
+     ],
+     [
+      "2016-03-25",
+      -1.9056
+     ],
+     [
+      "2016-04-28",
+      -1.9056
+     ],
+     [
+      "2016-05-27",
+      -1.9056
+     ],
+     [
+      "2016-06-28",
+      -1.9056
+     ],
+     [
+      "2016-07-29",
+      -1.9056
+     ],
+     [
+      "2016-08-26",
+      -1.9056
+     ],
+     [
+      "2016-09-29",
+      -1.9056
+     ],
+     [
+      "2016-10-28",
+      -1.9056
+     ],
+     [
+      "2016-11-29",
+      -1.9056
+     ],
+     [
+      "2016-12-22",
+      -1.9056
+     ],
+     [
+      "2017-01-27",
+      -1.9056
+     ],
+     [
+      "2017-02-28",
+      -1.9056
+     ],
+     [
+      "2017-03-30",
+      -1.9056
+     ],
+     [
+      "2017-04-28",
+      -1.9056
+     ],
+     [
+      "2017-05-26",
+      -1.9056
+     ],
+     [
+      "2017-06-29",
+      -1.9056
+     ],
+     [
+      "2017-07-28",
+      -1.9056
+     ],
+     [
+      "2017-08-30",
+      -1.9056
+     ],
+     [
+      "2017-09-28",
+      -1.9056
+     ],
+     [
+      "2017-10-27",
+      -1.9033
+     ],
+     [
+      "2017-11-29",
+      -1.9033
+     ],
+     [
+      "2017-12-21",
+      -1.9033
+     ],
+     [
+      "2018-01-26",
+      -1.9033
+     ],
+     [
+      "2018-02-28",
+      -1.9033
+     ],
+     [
+      "2018-03-28",
+      -1.9033
+     ],
+     [
+      "2018-04-27",
+      -1.9033
+     ],
+     [
+      "2018-05-30",
+      -1.9033
+     ],
+     [
+      "2018-06-28",
+      -1.9033
+     ],
+     [
+      "2018-07-27",
+      -2.1479
+     ],
+     [
+      "2018-08-29",
+      -2.1479
+     ],
+     [
+      "2018-09-27",
+      -2.1479
+     ],
+     [
+      "2018-10-26",
+      -2.1479
+     ],
+     [
+      "2018-11-28",
+      -2.1479
+     ],
+     [
+      "2018-12-21",
+      -2.1479
+     ],
+     [
+      "2019-02-28",
+      -2.1479
+     ],
+     [
+      "2019-03-28",
+      -2.1479
+     ],
+     [
+      "2019-04-26",
+      -2.1479
+     ],
+     [
+      "2019-05-30",
+      -2.1479
+     ],
+     [
+      "2019-06-27",
+      -2.1479
+     ],
+     [
+      "2019-07-26",
+      -2.1479
+     ],
+     [
+      "2019-08-29",
+      -2.1479
+     ],
+     [
+      "2019-09-26",
+      -2.1479
+     ],
+     [
+      "2019-10-30",
+      -2.1479
+     ],
+     [
+      "2019-11-27",
+      -2.1479
+     ],
+     [
+      "2019-12-20",
+      -2.1479
+     ],
+     [
+      "2020-01-30",
+      -2.1479
+     ],
+     [
+      "2020-02-27",
+      -2.1479
+     ],
+     [
+      "2020-03-26",
+      -2.1479
+     ],
+     [
+      "2020-04-29",
+      -2.1479
+     ],
+     [
+      "2020-05-28",
+      -2.1479
+     ],
+     [
+      "2020-06-25",
+      -2.1479
+     ],
+     [
+      "2020-07-30",
+      -2.1479
+     ],
+     [
+      "2020-08-27",
+      -2.1479
+     ],
+     [
+      "2020-09-30",
+      -2.1479
+     ],
+     [
+      "2020-10-29",
+      -2.1479
+     ],
+     [
+      "2020-11-25",
+      -2.1479
+     ],
+     [
+      "2020-12-22",
+      -2.1479
+     ],
+     [
+      "2021-01-28",
+      -2.1479
+     ],
+     [
+      "2021-02-25",
+      -2.1479
+     ],
+     [
+      "2021-03-25",
+      -2.1479
+     ],
+     [
+      "2021-04-29",
+      -2.1479
+     ],
+     [
+      "2021-05-27",
+      -2.1479
+     ],
+     [
+      "2021-06-24",
+      -2.1479
+     ],
+     [
+      "2021-07-29",
+      -2.091
+     ],
+     [
+      "2021-08-26",
+      -2.091
+     ],
+     [
+      "2021-09-30",
+      -2.091
+     ],
+     [
+      "2021-10-28",
+      -2.091
+     ],
+     [
+      "2021-11-24",
+      -2.091
+     ],
+     [
+      "2021-12-22",
+      -2.091
+     ],
+     [
+      "2022-01-27",
+      -2.091
+     ],
+     [
+      "2022-02-24",
+      -2.091
+     ],
+     [
+      "2022-03-30",
+      -2.091
+     ],
+     [
+      "2022-04-28",
+      -2.091
+     ],
+     [
+      "2022-05-26",
+      -2.091
+     ],
+     [
+      "2022-06-29",
+      -2.091
+     ],
+     [
+      "2022-07-28",
+      -2.091
+     ],
+     [
+      "2022-08-25",
+      -2.091
+     ],
+     [
+      "2022-09-29",
+      -2.091
+     ],
+     [
+      "2022-10-27",
+      -2.091
+     ],
+     [
+      "2022-11-30",
+      -2.091
+     ],
+     [
+      "2022-12-22",
+      -2.091
+     ],
+     [
+      "2023-01-26",
+      -2.091
+     ],
+     [
+      "2023-02-23",
+      -2.091
+     ],
+     [
+      "2023-03-30",
+      -2.091
+     ],
+     [
+      "2023-04-27",
+      -2.091
+     ],
+     [
+      "2023-05-25",
+      -2.091
+     ],
+     [
+      "2023-06-29",
+      -2.091
+     ],
+     [
+      "2023-07-27",
+      -2.091
+     ],
+     [
+      "2023-08-30",
+      -2.091
+     ],
+     [
+      "2023-09-28",
+      -2.0845
+     ],
+     [
+      "2023-10-26",
+      -2.0845
+     ],
+     [
+      "2023-11-29",
+      -2.0845
+     ],
+     [
+      "2023-12-21",
+      -2.0845
+     ],
+     [
+      "2024-01-25",
+      -2.0845
+     ],
+     [
+      "2024-02-28",
+      -2.0845
+     ],
+     [
+      "2024-03-28",
+      -2.0845
+     ],
+     [
+      "2024-04-25",
+      -2.0845
+     ],
+     [
+      "2024-05-30",
+      -2.0845
+     ],
+     [
+      "2024-06-27",
+      -2.0845
+     ],
+     [
+      "2024-07-25",
+      -2.0845
+     ],
+     [
+      "2024-08-29",
+      -2.0845
+     ],
+     [
+      "2024-09-26",
+      -2.0845
+     ],
+     [
+      "2024-10-30",
+      -2.0845
+     ],
+     [
+      "2024-11-27",
+      -2.0845
+     ],
+     [
+      "2024-12-19",
+      -2.0845
+     ],
+     [
+      "2025-01-30",
+      -2.0845
+     ],
+     [
+      "2025-02-27",
+      -2.0845
+     ],
+     [
+      "2025-03-27",
+      -2.0845
+     ],
+     [
+      "2025-04-30",
+      -2.0845
+     ],
+     [
+      "2025-05-29",
+      -2.0845
+     ],
+     [
+      "2025-06-26",
+      -2.0845
+     ],
+     [
+      "2025-07-30",
+      -2.0845
+     ],
+     [
+      "2025-08-28",
+      -2.0845
+     ],
+     [
+      "2025-09-25",
+      -2.0845
+     ],
+     [
+      "2025-12-23",
+      -2.0845
+     ],
+     [
+      "2026-01-22",
+      -2.0845
+     ],
+     [
+      "2026-02-20",
+      -2.0845
+     ],
+     [
+      "2026-03-13",
+      -2.0845
+     ],
+     [
+      "2026-04-09",
+      -2.0845
+     ],
+     [
+      "2026-04-30",
+      -2.0845
+     ],
+     [
+      "2026-05-28",
+      -2.0845
+     ],
+     [
+      "2026-06-25",
+      -2.0845
+     ],
+     [
+      "2026-07-30",
+      -2.0845
+     ],
+     [
+      "2026-08-26",
+      -2.0845
+     ],
+     [
+      "2026-09-30",
+      -2.0845
+     ],
+     [
+      "2026-10-29",
+      -2.0845
+     ],
+     [
+      "2026-11-25",
+      -2.0845
+     ]
+    ]
+   },
+   {
+    "quarter": "2008-10-01",
+    "growth_by_publication": [
+     [
+      "2009-01-30",
+      -3.8037
+     ],
+     [
+      "2009-02-27",
+      -6.2481
+     ],
+     [
+      "2009-03-26",
+      -6.3424
+     ],
+     [
+      "2009-04-29",
+      -6.3424
+     ],
+     [
+      "2009-05-29",
+      -6.3424
+     ],
+     [
+      "2009-06-25",
+      -6.3424
+     ],
+     [
+      "2009-07-31",
+      -5.3728
+     ],
+     [
+      "2009-08-27",
+      -5.3728
+     ],
+     [
+      "2009-09-30",
+      -5.3728
+     ],
+     [
+      "2009-10-29",
+      -5.3728
+     ],
+     [
+      "2009-11-24",
+      -5.3728
+     ],
+     [
+      "2009-12-22",
+      -5.3728
+     ],
+     [
+      "2010-01-29",
+      -5.3728
+     ],
+     [
+      "2010-02-26",
+      -5.3728
+     ],
+     [
+      "2010-03-26",
+      -5.3728
+     ],
+     [
+      "2010-04-30",
+      -5.3728
+     ],
+     [
+      "2010-05-27",
+      -5.3728
+     ],
+     [
+      "2010-06-25",
+      -5.3728
+     ],
+     [
+      "2010-07-30",
+      -6.7722
+     ],
+     [
+      "2010-08-27",
+      -6.7722
+     ],
+     [
+      "2010-09-30",
+      -6.7722
+     ],
+     [
+      "2010-10-29",
+      -6.7722
+     ],
+     [
+      "2010-11-23",
+      -6.7722
+     ],
+     [
+      "2010-12-22",
+      -6.7722
+     ],
+     [
+      "2011-01-28",
+      -6.7722
+     ],
+     [
+      "2011-02-25",
+      -6.7722
+     ],
+     [
+      "2011-03-25",
+      -6.7722
+     ],
+     [
+      "2011-04-28",
+      -6.7722
+     ],
+     [
+      "2011-05-26",
+      -6.7722
+     ],
+     [
+      "2011-06-24",
+      -6.7722
+     ],
+     [
+      "2011-07-29",
+      -8.8903
+     ],
+     [
+      "2011-08-26",
+      -8.8903
+     ],
+     [
+      "2011-09-29",
+      -8.8903
+     ],
+     [
+      "2011-10-27",
+      -8.8903
+     ],
+     [
+      "2011-11-22",
+      -8.8903
+     ],
+     [
+      "2011-12-22",
+      -8.8903
+     ],
+     [
+      "2012-01-27",
+      -8.8903
+     ],
+     [
+      "2012-02-29",
+      -8.8903
+     ],
+     [
+      "2012-03-29",
+      -8.8903
+     ],
+     [
+      "2012-04-27",
+      -8.8903
+     ],
+     [
+      "2012-05-31",
+      -8.8903
+     ],
+     [
+      "2012-06-28",
+      -8.8903
+     ],
+     [
+      "2012-07-27",
+      -8.8903
+     ],
+     [
+      "2012-08-29",
+      -8.8903
+     ],
+     [
+      "2012-09-27",
+      -8.8903
+     ],
+     [
+      "2012-10-26",
+      -8.8903
+     ],
+     [
+      "2012-11-29",
+      -8.8903
+     ],
+     [
+      "2012-12-20",
+      -8.8903
+     ],
+     [
+      "2013-01-30",
+      -8.8903
+     ],
+     [
+      "2013-02-28",
+      -8.8903
+     ],
+     [
+      "2013-03-28",
+      -8.8903
+     ],
+     [
+      "2013-04-26",
+      -8.8903
+     ],
+     [
+      "2013-05-30",
+      -8.8903
+     ],
+     [
+      "2013-06-26",
+      -8.8903
+     ],
+     [
+      "2013-07-31",
+      -8.333
+     ],
+     [
+      "2013-08-29",
+      -8.333
+     ],
+     [
+      "2013-09-26",
+      -8.333
+     ],
+     [
+      "2013-11-07",
+      -8.333
+     ],
+     [
+      "2013-12-05",
+      -8.333
+     ],
+     [
+      "2013-12-20",
+      -8.333
+     ],
+     [
+      "2014-01-30",
+      -8.333
+     ],
+     [
+      "2014-02-28",
+      -8.333
+     ],
+     [
+      "2014-03-27",
+      -8.333
+     ],
+     [
+      "2014-04-30",
+      -8.333
+     ],
+     [
+      "2014-05-29",
+      -8.333
+     ],
+     [
+      "2014-06-25",
+      -8.333
+     ],
+     [
+      "2014-07-30",
+      -8.1864
+     ],
+     [
+      "2014-08-28",
+      -8.1864
+     ],
+     [
+      "2014-09-26",
+      -8.1864
+     ],
+     [
+      "2014-10-30",
+      -8.1864
+     ],
+     [
+      "2014-11-25",
+      -8.1864
+     ],
+     [
+      "2014-12-23",
+      -8.1864
+     ],
+     [
+      "2015-01-30",
+      -8.1864
+     ],
+     [
+      "2015-02-27",
+      -8.1864
+     ],
+     [
+      "2015-03-27",
+      -8.1864
+     ],
+     [
+      "2015-04-29",
+      -8.1864
+     ],
+     [
+      "2015-05-29",
+      -8.1864
+     ],
+     [
+      "2015-06-24",
+      -8.1864
+     ],
+     [
+      "2015-07-30",
+      -8.1864
+     ],
+     [
+      "2015-08-27",
+      -8.1864
+     ],
+     [
+      "2015-09-25",
+      -8.1864
+     ],
+     [
+      "2015-10-29",
+      -8.1864
+     ],
+     [
+      "2015-11-24",
+      -8.1864
+     ],
+     [
+      "2015-12-22",
+      -8.1864
+     ],
+     [
+      "2016-01-29",
+      -8.1864
+     ],
+     [
+      "2016-02-26",
+      -8.1864
+     ],
+     [
+      "2016-03-25",
+      -8.1864
+     ],
+     [
+      "2016-04-28",
+      -8.1864
+     ],
+     [
+      "2016-05-27",
+      -8.1864
+     ],
+     [
+      "2016-06-28",
+      -8.1864
+     ],
+     [
+      "2016-07-29",
+      -8.1864
+     ],
+     [
+      "2016-08-26",
+      -8.1864
+     ],
+     [
+      "2016-09-29",
+      -8.1864
+     ],
+     [
+      "2016-10-28",
+      -8.1864
+     ],
+     [
+      "2016-11-29",
+      -8.1864
+     ],
+     [
+      "2016-12-22",
+      -8.1864
+     ],
+     [
+      "2017-01-27",
+      -8.1864
+     ],
+     [
+      "2017-02-28",
+      -8.1864
+     ],
+     [
+      "2017-03-30",
+      -8.1864
+     ],
+     [
+      "2017-04-28",
+      -8.1864
+     ],
+     [
+      "2017-05-26",
+      -8.1864
+     ],
+     [
+      "2017-06-29",
+      -8.1864
+     ],
+     [
+      "2017-07-28",
+      -8.1864
+     ],
+     [
+      "2017-08-30",
+      -8.1864
+     ],
+     [
+      "2017-09-28",
+      -8.1864
+     ],
+     [
+      "2017-10-27",
+      -8.1878
+     ],
+     [
+      "2017-11-29",
+      -8.1878
+     ],
+     [
+      "2017-12-21",
+      -8.1878
+     ],
+     [
+      "2018-01-26",
+      -8.1878
+     ],
+     [
+      "2018-02-28",
+      -8.1878
+     ],
+     [
+      "2018-03-28",
+      -8.1878
+     ],
+     [
+      "2018-04-27",
+      -8.1878
+     ],
+     [
+      "2018-05-30",
+      -8.1878
+     ],
+     [
+      "2018-06-28",
+      -8.1878
+     ],
+     [
+      "2018-07-27",
+      -8.3784
+     ],
+     [
+      "2018-08-29",
+      -8.3784
+     ],
+     [
+      "2018-09-27",
+      -8.3784
+     ],
+     [
+      "2018-10-26",
+      -8.3784
+     ],
+     [
+      "2018-11-28",
+      -8.3784
+     ],
+     [
+      "2018-12-21",
+      -8.3784
+     ],
+     [
+      "2019-02-28",
+      -8.3784
+     ],
+     [
+      "2019-03-28",
+      -8.3784
+     ],
+     [
+      "2019-04-26",
+      -8.3784
+     ],
+     [
+      "2019-05-30",
+      -8.3784
+     ],
+     [
+      "2019-06-27",
+      -8.3784
+     ],
+     [
+      "2019-07-26",
+      -8.3784
+     ],
+     [
+      "2019-08-29",
+      -8.3784
+     ],
+     [
+      "2019-09-26",
+      -8.3784
+     ],
+     [
+      "2019-10-30",
+      -8.3784
+     ],
+     [
+      "2019-11-27",
+      -8.3784
+     ],
+     [
+      "2019-12-20",
+      -8.3784
+     ],
+     [
+      "2020-01-30",
+      -8.3784
+     ],
+     [
+      "2020-02-27",
+      -8.3784
+     ],
+     [
+      "2020-03-26",
+      -8.3784
+     ],
+     [
+      "2020-04-29",
+      -8.3784
+     ],
+     [
+      "2020-05-28",
+      -8.3784
+     ],
+     [
+      "2020-06-25",
+      -8.3784
+     ],
+     [
+      "2020-07-30",
+      -8.3784
+     ],
+     [
+      "2020-08-27",
+      -8.3784
+     ],
+     [
+      "2020-09-30",
+      -8.3784
+     ],
+     [
+      "2020-10-29",
+      -8.3784
+     ],
+     [
+      "2020-11-25",
+      -8.3784
+     ],
+     [
+      "2020-12-22",
+      -8.3784
+     ],
+     [
+      "2021-01-28",
+      -8.3784
+     ],
+     [
+      "2021-02-25",
+      -8.3784
+     ],
+     [
+      "2021-03-25",
+      -8.3784
+     ],
+     [
+      "2021-04-29",
+      -8.3784
+     ],
+     [
+      "2021-05-27",
+      -8.3784
+     ],
+     [
+      "2021-06-24",
+      -8.3784
+     ],
+     [
+      "2021-07-29",
+      -8.4506
+     ],
+     [
+      "2021-08-26",
+      -8.4506
+     ],
+     [
+      "2021-09-30",
+      -8.4506
+     ],
+     [
+      "2021-10-28",
+      -8.4506
+     ],
+     [
+      "2021-11-24",
+      -8.4506
+     ],
+     [
+      "2021-12-22",
+      -8.4506
+     ],
+     [
+      "2022-01-27",
+      -8.4506
+     ],
+     [
+      "2022-02-24",
+      -8.4506
+     ],
+     [
+      "2022-03-30",
+      -8.4506
+     ],
+     [
+      "2022-04-28",
+      -8.4506
+     ],
+     [
+      "2022-05-26",
+      -8.4506
+     ],
+     [
+      "2022-06-29",
+      -8.4506
+     ],
+     [
+      "2022-07-28",
+      -8.4506
+     ],
+     [
+      "2022-08-25",
+      -8.4506
+     ],
+     [
+      "2022-09-29",
+      -8.4506
+     ],
+     [
+      "2022-10-27",
+      -8.4506
+     ],
+     [
+      "2022-11-30",
+      -8.4506
+     ],
+     [
+      "2022-12-22",
+      -8.4506
+     ],
+     [
+      "2023-01-26",
+      -8.4506
+     ],
+     [
+      "2023-02-23",
+      -8.4506
+     ],
+     [
+      "2023-03-30",
+      -8.4506
+     ],
+     [
+      "2023-04-27",
+      -8.4506
+     ],
+     [
+      "2023-05-25",
+      -8.4506
+     ],
+     [
+      "2023-06-29",
+      -8.4506
+     ],
+     [
+      "2023-07-27",
+      -8.4506
+     ],
+     [
+      "2023-08-30",
+      -8.4506
+     ],
+     [
+      "2023-09-28",
+      -8.4728
+     ],
+     [
+      "2023-10-26",
+      -8.4728
+     ],
+     [
+      "2023-11-29",
+      -8.4728
+     ],
+     [
+      "2023-12-21",
+      -8.4728
+     ],
+     [
+      "2024-01-25",
+      -8.4728
+     ],
+     [
+      "2024-02-28",
+      -8.4728
+     ],
+     [
+      "2024-03-28",
+      -8.4728
+     ],
+     [
+      "2024-04-25",
+      -8.4728
+     ],
+     [
+      "2024-05-30",
+      -8.4728
+     ],
+     [
+      "2024-06-27",
+      -8.4728
+     ],
+     [
+      "2024-07-25",
+      -8.4728
+     ],
+     [
+      "2024-08-29",
+      -8.4728
+     ],
+     [
+      "2024-09-26",
+      -8.4728
+     ],
+     [
+      "2024-10-30",
+      -8.4728
+     ],
+     [
+      "2024-11-27",
+      -8.4728
+     ],
+     [
+      "2024-12-19",
+      -8.4728
+     ],
+     [
+      "2025-01-30",
+      -8.4728
+     ],
+     [
+      "2025-02-27",
+      -8.4728
+     ],
+     [
+      "2025-03-27",
+      -8.4728
+     ],
+     [
+      "2025-04-30",
+      -8.4728
+     ],
+     [
+      "2025-05-29",
+      -8.4728
+     ],
+     [
+      "2025-06-26",
+      -8.4728
+     ],
+     [
+      "2025-07-30",
+      -8.4728
+     ],
+     [
+      "2025-08-28",
+      -8.4728
+     ],
+     [
+      "2025-09-25",
+      -8.4728
+     ],
+     [
+      "2025-12-23",
+      -8.4728
+     ],
+     [
+      "2026-01-22",
+      -8.4728
+     ],
+     [
+      "2026-02-20",
+      -8.4728
+     ],
+     [
+      "2026-03-13",
+      -8.4728
+     ],
+     [
+      "2026-04-09",
+      -8.4728
+     ],
+     [
+      "2026-04-30",
+      -8.4728
+     ],
+     [
+      "2026-05-28",
+      -8.4728
+     ],
+     [
+      "2026-06-25",
+      -8.4728
+     ],
+     [
+      "2026-07-30",
+      -8.4728
+     ],
+     [
+      "2026-08-26",
+      -8.4728
+     ],
+     [
+      "2026-09-30",
+      -8.4728
+     ],
+     [
+      "2026-10-29",
+      -8.4728
+     ],
+     [
+      "2026-11-25",
+      -8.4728
+     ]
+    ]
+   }
+  ]
+ },
+ "collector": {
+  "store": {
+   "objects": 4648,
+   "bytes": 189743224,
+   "free_tier_bytes": 10000000000,
+   "over_alert": false
+  },
+  "totals": {
+   "sources": 11,
+   "stale": 0,
+   "vintages": 3374,
+   "series": 34578,
+   "rows_newest_vintage": 4057386
+  },
+  "stale": [],
+  "never_collected": [],
+  "run_history_complete_from": "2026-11-16",
+  "sources": [
+   {
+    "id": "ecb_fx",
+    "name": "ECB euro reference exchange rates",
+    "cadence": "daily",
+    "stale": false,
+    "values_public": true
+   },
+   {
+    "id": "imf_portwatch",
+    "name": "IMF PortWatch daily chokepoint transits",
+    "cadence": "weekly",
+    "stale": false,
+    "values_public": false
+   }
+  ]
+ },
+ "runs": [
+  {
+   "source_id": "fred_alfred",
+   "status": "unchanged",
+   "started_at": "2026-11-26T15:25:48Z",
+   "finished_at": "2026-11-26T15:26:00Z",
+   "vintage": null,
+   "rows": 0,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "collected",
+   "started_at": "2026-11-26T15:25:48Z",
+   "finished_at": "2026-11-26T15:26:06Z",
+   "vintage": "2026-11-26",
+   "rows": 264121,
+   "error": null
+  },
+  {
+   "source_id": "fred_alfred",
+   "status": "unchanged",
+   "started_at": "2026-11-26T08:57:29Z",
+   "finished_at": "2026-11-26T08:57:42Z",
+   "vintage": null,
+   "rows": 0,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "unchanged",
+   "started_at": "2026-11-26T08:57:28Z",
+   "finished_at": "2026-11-26T08:57:30Z",
+   "vintage": null,
+   "rows": 0,
+   "error": null
+  },
+  {
+   "source_id": "fred_alfred",
+   "status": "collected",
+   "started_at": "2026-11-25T21:52:49Z",
+   "finished_at": "2026-11-25T21:58:17Z",
+   "vintage": "2026-11-25",
+   "rows": 207411,
+   "error": null
+  },
+  {
+   "source_id": "fred_alfred",
+   "status": "collected",
+   "started_at": "2026-11-25T21:31:46Z",
+   "finished_at": "2026-11-25T21:51:58Z",
+   "vintage": "2026-11-24",
+   "rows": 851853,
+   "error": null
+  },
+  {
+   "source_id": "fred_alfred",
+   "status": "failed",
+   "started_at": "2026-11-25T21:13:34Z",
+   "finished_at": "2026-11-25T21:30:43Z",
+   "vintage": null,
+   "rows": 0,
+   "error": "SourceError: GET https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=INDPRO&vintage_date=2009-09-16&cosd=&coed= returned 404"
+  },
+  {
+   "source_id": "fred_alfred",
+   "status": "collected",
+   "started_at": "2026-11-25T20:58:31Z",
+   "finished_at": "2026-11-25T21:12:27Z",
+   "vintage": "2026-11-10",
+   "rows": 319152,
+   "error": null
+  },
+  {
+   "source_id": "fred_alfred",
+   "status": "collected",
+   "started_at": "2026-11-25T20:41:15Z",
+   "finished_at": "2026-11-25T20:57:44Z",
+   "vintage": "2026-11-06",
+   "rows": 437312,
+   "error": null
+  },
+  {
+   "source_id": "fred_alfred",
+   "status": "collected",
+   "started_at": "2026-11-25T20:24:03Z",
+   "finished_at": "2026-11-25T20:40:14Z",
+   "vintage": "2026-11-06",
+   "rows": 527121,
+   "error": null
+  },
+  {
+   "source_id": "fred_alfred",
+   "status": "collected",
+   "started_at": "2026-11-25T19:03:47Z",
+   "finished_at": "2026-11-25T19:12:04Z",
+   "vintage": "2026-11-25",
+   "rows": 102737,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "collected",
+   "started_at": "2026-11-25T15:44:58Z",
+   "finished_at": "2026-11-25T15:45:16Z",
+   "vintage": "2026-11-25",
+   "rows": 264092,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "collected",
+   "started_at": "2026-11-24T15:57:52Z",
+   "finished_at": "2026-11-24T15:58:09Z",
+   "vintage": "2026-11-24",
+   "rows": 264063,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "unchanged",
+   "started_at": "2026-11-24T14:54:28Z",
+   "finished_at": "2026-11-24T14:54:30Z",
+   "vintage": null,
+   "rows": 0,
+   "error": null
+  },
+  {
+   "source_id": "ecb_policy_rates",
+   "status": "unchanged",
+   "started_at": "2026-11-23T16:26:44Z",
+   "finished_at": "2026-11-23T16:27:03Z",
+   "vintage": null,
+   "rows": 0,
+   "error": null
+  },
+  {
+   "source_id": "imf_portwatch",
+   "status": "collected",
+   "started_at": "2026-11-23T16:26:43Z",
+   "finished_at": "2026-11-23T16:26:57Z",
+   "vintage": "2026-11-23",
+   "rows": 1127392,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "collected",
+   "started_at": "2026-11-23T16:06:52Z",
+   "finished_at": "2026-11-23T16:07:25Z",
+   "vintage": "2026-11-23",
+   "rows": 264034,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "unchanged",
+   "started_at": "2026-11-22T13:25:49Z",
+   "finished_at": "2026-11-22T13:25:54Z",
+   "vintage": null,
+   "rows": 0,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "collected",
+   "started_at": "2026-11-21T13:32:37Z",
+   "finished_at": "2026-11-21T13:32:53Z",
+   "vintage": "2026-11-21",
+   "rows": 264005,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "collected",
+   "started_at": "2026-11-20T14:07:04Z",
+   "finished_at": "2026-11-20T14:07:30Z",
+   "vintage": "2026-11-20",
+   "rows": 263976,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "collected",
+   "started_at": "2026-11-19T14:30:12Z",
+   "finished_at": "2026-11-19T14:30:52Z",
+   "vintage": "2026-11-19",
+   "rows": 263947,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "collected",
+   "started_at": "2026-11-18T14:11:29Z",
+   "finished_at": "2026-11-18T14:11:43Z",
+   "vintage": "2026-11-18",
+   "rows": 263918,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "collected",
+   "started_at": "2026-11-17T14:35:10Z",
+   "finished_at": "2026-11-17T14:35:25Z",
+   "vintage": "2026-11-17",
+   "rows": 263889,
+   "error": null
+  },
+  {
+   "source_id": "ecb_policy_rates",
+   "status": "unchanged",
+   "started_at": "2026-11-16T13:57:57Z",
+   "finished_at": "2026-11-16T13:58:04Z",
+   "vintage": null,
+   "rows": 0,
+   "error": null
+  },
+  {
+   "source_id": "imf_portwatch",
+   "status": "collected",
+   "started_at": "2026-11-16T13:57:56Z",
+   "finished_at": "2026-11-16T13:58:08Z",
+   "vintage": "2026-11-16",
+   "rows": 1124648,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "unchanged",
+   "started_at": "2026-11-16T13:45:38Z",
+   "finished_at": "2026-11-16T13:45:40Z",
+   "vintage": null,
+   "rows": 0,
+   "error": null
+  },
+  {
+   "source_id": "un_wpp",
+   "status": "unchanged",
+   "started_at": "2026-11-16T08:30:08Z",
+   "finished_at": "2026-11-16T08:30:09Z",
+   "vintage": null,
+   "rows": 0,
+   "error": null
+  },
+  {
+   "source_id": "ggdc_pwt",
+   "status": "unchanged",
+   "started_at": "2026-11-16T08:29:43Z",
+   "finished_at": "2026-11-16T08:29:45Z",
+   "vintage": null,
+   "rows": 0,
+   "error": null
+  },
+  {
+   "source_id": "ggdc_maddison",
+   "status": "collected",
+   "started_at": "2026-11-16T08:29:42Z",
+   "finished_at": "2026-11-16T08:29:58Z",
+   "vintage": "2026-11-16",
+   "rows": 39241,
+   "error": null
+  },
+  {
+   "source_id": "un_wpp",
+   "status": "collected",
+   "started_at": "2026-11-16T08:26:34Z",
+   "finished_at": "2026-11-16T08:26:48Z",
+   "vintage": "2026-11-16",
+   "rows": 843486,
+   "error": null
+  },
+  {
+   "source_id": "ggdc_pwt",
+   "status": "collected",
+   "started_at": "2026-11-16T08:25:56Z",
+   "finished_at": "2026-11-16T08:26:10Z",
+   "vintage": "2026-11-16",
+   "rows": 416285,
+   "error": null
+  },
+  {
+   "source_id": "ggdc_maddison",
+   "status": "failed",
+   "started_at": "2026-11-16T08:25:55Z",
+   "finished_at": "2026-11-16T08:27:35Z",
+   "vintage": null,
+   "rows": 0,
+   "error": "SourceError: GET https://dataverse.nl/api/access/datafile/421302 failed after 4 attempts (ConnectTimeout: )"
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "failed",
+   "started_at": "2026-11-15T12:49:32Z",
+   "finished_at": "2026-11-15T12:49:47Z",
+   "vintage": null,
+   "rows": 0,
+   "error": "SourceError: GET https://data-api.ecb.europa.eu/service/data/EXR/D..EUR.SP00.A failed after 4 attempts (status 503)"
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "collected",
+   "started_at": "2026-11-14T12:16:40Z",
+   "finished_at": "2026-11-14T12:16:53Z",
+   "vintage": "2026-11-14",
+   "rows": 263860,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "collected",
+   "started_at": "2026-11-13T13:12:49Z",
+   "finished_at": "2026-11-13T13:13:03Z",
+   "vintage": "2026-11-13",
+   "rows": 263831,
+   "error": null
+  },
+  {
+   "source_id": "ecb_fx",
+   "status": "collected",
+   "started_at": "2026-11-12T13:50:23Z",
+   "finished_at": "2026-11-12T13:50:45Z",
+   "vintage": "2026-11-12",
+   "rows": 263802,
+   "error": null
+  }
+ ],
+ "attribution": [
+  {
+   "source_id": "ecb_fx",
+   "attribution": "Source: European Central Bank, ECB Data Portal."
+  },
+  {
+   "source_id": "ecb_policy_rates",
+   "attribution": "Source: European Central Bank, ECB Data Portal."
+  },
+  {
+   "source_id": "fred_alfred",
+   "attribution": "Source: U.S. Bureau of Economic Analysis, U.S. Bureau of Labor Statistics and Board of Governors of the Federal Reserve System, via ALFRED, Federal Reserve Bank of St. Louis."
+  },
+  {
+   "source_id": "worldbank_pinksheet",
+   "attribution": "Source: World Bank, Commodity Price Data (The Pink Sheet)."
+  }
+ ]
+}

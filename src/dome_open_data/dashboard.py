@@ -388,6 +388,18 @@ async def build(
             "stale": [s["id"] for s in collector["sources"] if s["stale"]],
             "never_collected": [s["id"] for s in collector["sources"] if s["never_collected"]],
             "run_history_complete_from": collector["run_history_complete_from"],
+            # Names and cadence for the run strip, every source listed, the counts-only ones
+            # included: there are no values here, so the licence gate has nothing to refuse.
+            "sources": [
+                {
+                    "id": s["id"],
+                    "name": s["name"],
+                    "cadence": s["cadence"],
+                    "stale": s["stale"],
+                    "values_public": licence.values_allowed(sources[s["id"]]),
+                }
+                for s in collector["sources"]
+            ],
         },
         "runs": history,
         "attribution": [

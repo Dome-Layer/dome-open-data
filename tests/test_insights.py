@@ -402,6 +402,13 @@ def test_the_dashboard_publishes_the_three_canvas_insights_through_the_gate(
     assert written > 0
     stored = json.loads(sync(storage.get(dashboard.DASHBOARD_KEY)) or b"{}")
     assert licence.check_public(stored, registry) > 0
+    # The run strip's names: every registered source, with no values, so the gate passes it.
+    listed = {s["id"]: s for s in stored["collector"]["sources"]}
+    assert set(listed) == set(registry)
+    for sid, entry in listed.items():
+        assert entry["name"] == registry[sid].name
+        assert entry["values_public"] == licence.values_allowed(registry[sid])
+        assert not {"value", "values"} & set(entry)
     assert {s["source_id"] for s in stored["attribution"]} >= {"ecb_fx", "worldbank_pinksheet"}
 
     key = sync(dashboard.write_events(storage, outcome, MOMENT))

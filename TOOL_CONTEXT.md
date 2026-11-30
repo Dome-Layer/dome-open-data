@@ -281,7 +281,37 @@ move is the largest of 29, and the test asserts the 44 is dropped.
 `catalog/governance/agent=open-data/` in the private bucket. They do **not** reach the production
 `governance_events` table: that needs the Supabase secret key as a secret of this public
 repository, for rows nobody could read in gov-dash (they have no `user_id`, and P6 shows only the
-reader's own events). Open question below.
+reader's own events). **Decided by Francesco on 2026-11-26: they stay in the bucket**, no
+Supabase secret is added to this repository.
+
+### The dashboard app (`web/`, Phase 2A step 4, 2026-11-27)
+The public page that reads `public/dashboard.json`, built to the signed-off canvas
+(https://claude.ai/artifact/UeMZwc2FqUT2PyTVEVTQac). Francesco's calls on 2026-11-27: it lives in
+`web/` here, so the collector and its only reader change in one PR; the hosts are
+**`opendata.domelayer.com`** and **`opendata.staging.domelayer.com`**; production is indexable
+(public content), staging and workers.dev send noindex; the bar is the canvas one, with no sign-in.
+
+- **Stack:** Vite, React 18, dome-ui v1.8.0 for the tokens, the bar styles, `DomeLogo`,
+  `ThemeToggle`, `ToolFooter` and the inline `THEME_INIT_SCRIPT` (the shared `dome-theme` cookie,
+  `dome-theme-staging` on staging). Inter and JetBrains Mono self-hosted (@fontsource). Charts are
+  inline SVG from `web/src/geometry.ts`, no chart library. English only for now.
+- **Worker (`web/worker/index.ts`):** `/data/dashboard.json` is the one key it can read from the
+  bucket (`OPEN_DATA` binding, GET and HEAD, `max-age=300`, 503 before a first publication);
+  every HTML response gets a fresh CSP nonce on its header and its scripts (`script-src 'nonce'
+  'strict-dynamic'`, `style-src 'self'`, nothing from another origin); robots.txt and a sitemap
+  in production only.
+- **Counts come from the data, never from canvas copy** (the canvas's "44 currencies" is 29 in
+  the data; a test asserts the page never says 44). The flagship's headline and summary are
+  templates filled from the series (`web/src/story.ts`), not model text.
+- **`collector.sources`** (added to `public/dashboard.json` with the app): id, name, cadence,
+  stale and `values_public` per registered source, for the run strip. No values, so the licence
+  gate has nothing to refuse; the page falls back to the id for an older object.
+- **Deploys (`.github/workflows/deploy-web.yml`):** a push to `main` touching `web/` deploys
+  staging; production only by hand ("Run workflow", target production) on Francesco's go. Needs
+  this repository among those the organisation's `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID` are shared with. `ci` has a `web` job (typecheck, vitest including the
+  house style, build, `npm audit --omit=dev`).
+- **Local:** `cd web && npm ci && DASHBOARD_JSON=/path/to/dashboard.json npm run dev`.
 
 ### Common time-series model
 `series_id · geo (ISO alpha-3) · period (start date) · freq · value · unit · obs_status · vintage`.
@@ -500,16 +530,16 @@ schedules; `collect.yml` stays for collecting one source on demand.
   perform query. Too many requests." four times, having been stuck since 2026-11-03. The weekly
   job therefore fails cleanly and opens one issue until the Hub recovers. If it never does, the
   options are paging the service with heavy backoff or dropping the source.
-- **Governance events to production (Phase 2A step 3):** forward the `open-data` rows from
-  `catalog/governance/` to the production `governance_events` table? It needs the Supabase secret
-  key as a secret of this public repository (Francesco's call), and the rows would carry no
-  `user_id`, so gov-dash would not show them to anyone. Recommended: not now; if a public view of
-  them is wanted, the dashboard can read them from the bucket instead.
 - Gate 3: monetisation direction, licence recheck, and whether this appears on domelayer.com.
 
 ---
 
 ## Changelog
+
+- **2026-11-27 (Phase 2A step 4, the dashboard app):** `web/` (Vite, React, dome-ui v1.8.0) on a
+  Worker of its own reading `public/dashboard.json`; `collector.sources` added to that object for
+  the run strip; `ci` job `web` and `deploy-web.yml` (staging on push, production by hand). Staging
+  live at opendata.staging.domelayer.com, axe clean in both themes at 390 and 1440 px.
 
 - **2026-11-26 (Phase 2A step 3, insights):** `python -m dome_open_data dashboard` and the
   `dashboard` job in `collect-cadence.yml`: scan (five detectors), write (Claude, structured

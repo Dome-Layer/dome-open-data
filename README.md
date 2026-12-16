@@ -78,6 +78,8 @@ block) is enforced by `src/dome_open_data/registry.py`.
 ```
 dome-open-data/
 ├── TOOL_CONTEXT.md            Full spec and verified source endpoints (read first)
+├── LICENSE                    All rights reserved (the code)
+├── DATA_SOURCES.md            Who owns the statistics, and their terms
 ├── sources.yaml               Source registry
 ├── src/dome_open_data/
 │   ├── registry.py            Registry schema and loader
@@ -91,3 +93,11 @@ dome-open-data/
 ├── tests/
 └── .github/workflows/         ci, gitleaks, collect
 ```
+
+---
+
+## Licence
+
+The code is public to read, not open source: all rights reserved, Francesco Prodomo. See
+[LICENSE](./LICENSE). The statistics belong to their publishers and keep their own terms: see
+[DATA_SOURCES.md](./DATA_SOURCES.md).

@@ -518,7 +518,6 @@ schedules; `collect.yml` stays for collecting one source on demand.
   signal moved while the data did not: an ETag for WPP, a Dataverse version plus checksum for
   PWT. At a yearly cadence that costs one duplicate vintage, so it is not urgent, but if it
   repeats on 2 January the signal needs a closer look (content hash rather than ETag).
-- Licence for the public code (none chosen yet, which means all rights reserved).
 - Full WDI (all 1,498 indicators): via REST with `keep_raw: false`, or the bulk zip as a `bulk_file` source?
 - dataverse.nl from GitHub runners: no challenge on 2026-10-21 (both files downloaded from a runner);
   one connect timeout on a download. If a challenge ever appears the run fails cleanly and the
@@ -536,6 +535,9 @@ schedules; `collect.yml` stays for collecting one source on demand.
 
 ## Changelog
 
+- **2026-12-16 (licence):** `LICENSE` added, all rights reserved, in the name of Francesco Prodomo,
+  which is what the repository already was by default. `DATA_SOURCES.md` keeps the code, the
+  publishers' statistics and DOME's own texts apart, and lists the samples stored here.
 - **2026-11-27 (Phase 2A step 4, the dashboard app):** `web/` (Vite, React, dome-ui v1.8.0) on a
   Worker of its own reading `public/dashboard.json`; `collector.sources` added to that object for
   the run strip; `ci` job `web` and `deploy-web.yml` (staging on push, production by hand). Staging

@@ -61,3 +61,27 @@ def test_storage_prefixes() -> None:
     source = make_source()
     assert source.raw_prefix == "raw/worldbank/wdi"
     assert source.clean_prefix == "clean/economy/worldbank__wdi"
+
+
+def test_a_paused_source_is_left_out_of_every_schedule_and_refuses_a_run(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from dome_open_data.__main__ import main
+
+    text = (ROOT / "sources.yaml").read_text(encoding="utf-8").replace("  paused: true\n", "")
+    registry = tmp_path / "sources.yaml"
+
+    def ids() -> str:
+        assert main(["--registry", str(registry), "ids", "--cadence", "daily"]) == 0
+        return capsys.readouterr().out
+
+    registry.write_text(text, encoding="utf-8")
+    assert "fred_alfred" in ids()
+    registry.write_text(
+        text.replace("- id: fred_alfred\n", "- id: fred_alfred\n  paused: true\n"), encoding="utf-8"
+    )
+    assert "fred_alfred" not in ids()
+    bucket = tmp_path / "bucket"
+    run = ["--registry", str(registry), "run", "fred_alfred", "--local-dir", str(bucket)]
+    assert main(run) == 1
+    assert not bucket.exists()

@@ -20,6 +20,7 @@ export interface RunRow {
   name: string
   cadence: string | null
   valuesPublic: boolean
+  paused: boolean
   days: DayCell[]
 }
 
@@ -65,6 +66,7 @@ export function runRows(d: Dashboard, count = 14): RunRow[] {
         name: meta?.name ?? id,
         cadence: meta?.cadence ?? null,
         valuesPublic: meta?.values_public ?? true,
+        paused: meta?.paused ?? false,
         days: days.map((date) => {
           const today = runs.filter((r) => r.started_at.slice(0, 10) === date)
           const cell = {

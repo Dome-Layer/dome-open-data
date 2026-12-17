@@ -468,6 +468,13 @@ def test_a_writer_failure_still_publishes_and_says_so(
 
 
 @pytest.fixture
+def resumed(registry: dict[str, Source]) -> dict[str, Source]:
+    """The registry with ALFRED collected and published again."""
+    entry = registry["fred_alfred"].model_copy(update={"paused": False})
+    return {**registry, "fred_alfred": entry}
+
+
+@pytest.fixture
 def with_gdp(storage: Storage, registry: dict[str, Source]) -> Storage:
     """The real GDPC1 versions of 2008-04-30, 2009-07-31 and 2026-11-25 (2007 and 2008 rows)."""
     from tests import test_alfred
@@ -486,9 +493,9 @@ def with_gdp(storage: Storage, registry: dict[str, Source]) -> Storage:
 
 
 def test_the_flagship_panel_tells_the_2008_story(
-    with_gdp: Storage, registry: dict[str, Source], config: insights_config.InsightsConfig
+    with_gdp: Storage, resumed: dict[str, Source], config: insights_config.InsightsConfig
 ) -> None:
-    panel = sync(dashboard.flagship(Reader(with_gdp, registry), config.flagship))
+    panel = sync(dashboard.flagship(Reader(with_gdp, resumed), config.flagship))
     assert panel["source_id"] == "fred_alfred"
     q1 = panel["values"][0]
     assert q1["quarter"] == "2008-01-01"
@@ -500,9 +507,9 @@ def test_the_flagship_panel_tells_the_2008_story(
 
 
 def test_a_revision_between_the_two_newest_versions_is_found_and_checks(
-    with_gdp: Storage, registry: dict[str, Source], config: insights_config.InsightsConfig
+    with_gdp: Storage, resumed: dict[str, Source], config: insights_config.InsightsConfig
 ) -> None:
-    found = sync(scan.revisions(Reader(with_gdp, registry), config, date(2026, 11, 26)))
+    found = sync(scan.revisions(Reader(with_gdp, resumed), config, date(2026, 11, 26)))
     assert [c.id for c in found] == ["revision:GDPC1"]
     revision = found[0]
     v = values(revision)
@@ -516,8 +523,37 @@ def test_a_revision_between_the_two_newest_versions_is_found_and_checks(
         f"{revision.figure('now').display} in the version of 25 November 2026.",  # type: ignore[union-attr]
         ["period", "was", "now"],
     )
-    result = sync(checker.check(revision, text, Reader(with_gdp, registry)))
+    result = sync(checker.check(revision, text, Reader(with_gdp, resumed)))
     assert result.problems == [] and result.passed
+
+
+def test_a_paused_source_is_held_but_never_shown(
+    with_gdp: Storage, registry: dict[str, Source], config: insights_config.InsightsConfig
+) -> None:
+    """ALFRED versions are in the store, the config still names them, and none reaches the page,
+    even when the last dashboard still showed them."""
+    paused = {
+        **registry,
+        "fred_alfred": registry["fred_alfred"].model_copy(update={"paused": True}),
+    }
+    live = {**registry, "fred_alfred": registry["fred_alfred"].model_copy(update={"paused": False})}
+    before, _ = build(with_gdp, live, config, Model())
+    assert before["flagship"]["source_id"] == "fred_alfred"
+    sync(dashboard.publish(with_gdp, before, live))
+
+    built, _ = build(with_gdp, paused, config, Model())
+    sync(dashboard.publish(with_gdp, built, paused))
+    assert built["flagship"] is None
+    assert built["insights"] and built["key_figures"]
+    assert all(s["source_id"] != "fred_alfred" for i in built["insights"] for s in i["sources"])
+    assert not any(d["id"].startswith("revision:") for d in built["dropped"])
+    assert "fred_alfred" not in {a["source_id"] for a in built["attribution"]}
+    assert "GDPC1" not in json.dumps(built)
+    assert built["collector"]["totals"]["paused"] == 1
+    assert "fred_alfred" not in built["collector"]["stale"]
+    # A payload that still carries its values is refused outright.
+    with pytest.raises(licence.LicenceError, match="paused"):
+        sync(dashboard.publish(with_gdp, before, paused))
 
 
 def test_the_run_history_holds_the_last_14_days_failures_included(

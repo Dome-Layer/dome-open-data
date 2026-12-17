@@ -439,6 +439,9 @@
 
 - id: fred_alfred
   name: ALFRED, every published version of US headline series
+  # On hold since 2026-12-17 while the terms for reuse are confirmed: not collected, and no value
+  # of it is published. Remove this line to resume. Decided by Francesco.
+  paused: true
   publisher: fred
   dataset: alfred
   domain: economy

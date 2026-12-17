@@ -396,6 +396,7 @@ async def build(
                     "name": s["name"],
                     "cadence": s["cadence"],
                     "stale": s["stale"],
+                    "paused": s["paused"],
                     "values_public": licence.values_allowed(sources[s["id"]]),
                 }
                 for s in collector["sources"]

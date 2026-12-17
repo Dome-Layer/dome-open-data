@@ -26,14 +26,17 @@ class Freshness:
     vintage: date | None
     age_days: int | None
     limit_days: int
+    paused: bool = False
 
     @property
     def stale(self) -> bool:
+        if self.paused:
+            return False
         return self.age_days is None or self.age_days > self.limit_days
 
     @property
     def line(self) -> str:
-        state = "STALE" if self.stale else "ok"
+        state = "STALE" if self.stale else "hold" if self.paused else "ok"
         if self.vintage is None:
             return f"{state:<5} {self.source_id:<24} never collected (limit {self.limit_days} d)"
         return (
@@ -124,6 +127,7 @@ async def freshness(storage: Storage, sources: Iterable[Source], today: date) ->
                 vintage=newest,
                 age_days=(today - newest).days if newest else None,
                 limit_days=source.expected_staleness_days,
+                paused=source.paused,
             )
         )
     return report

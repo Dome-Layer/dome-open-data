@@ -15,8 +15,9 @@ from tests.test_runner import sync
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = load_registry(ROOT / "sources.yaml")
-ASK = [s for s in REGISTRY.values() if s.licence.commercial_ok != "yes"]
-YES = [s for s in REGISTRY.values() if s.licence.commercial_ok == "yes"]
+# Sources that may not publish: `ask` ones, and any that is paused.
+ASK = [s for s in REGISTRY.values() if not licence.values_allowed(s)]
+YES = [s for s in REGISTRY.values() if licence.values_allowed(s)]
 
 
 @pytest.fixture
@@ -32,6 +33,13 @@ def dashboard(block: dict[str, Any]) -> dict[str, Any]:
 def test_the_registry_has_sources_on_both_sides_of_the_gate() -> None:
     assert ASK, "the IMF sources are `ask` today; without one this suite proves nothing"
     assert YES
+
+
+def test_a_paused_source_may_not_publish_whatever_its_licence_says() -> None:
+    source = YES[0].model_copy(update={"paused": True})
+    assert source.licence.commercial_ok == "yes"
+    with pytest.raises(LicenceError, match="is paused"):
+        value_block(source, [1.0])
 
 
 @pytest.mark.parametrize("source", ASK, ids=lambda s: s.id)

@@ -97,12 +97,12 @@ export interface Dashboard {
   flagship: Flagship | null
   collector: {
     store: { objects: number; bytes: number; free_tier_bytes: number; over_alert: boolean }
-    totals: { sources: number; stale: number; vintages: number; series: number; rows_newest_vintage: number }
+    totals: { sources: number; stale: number; paused?: number; vintages: number; series: number; rows_newest_vintage: number }
     stale: unknown[]
     never_collected: unknown[]
     run_history_complete_from: string
     /** Absent in objects written before 2026-11-27; the page falls back to the source id. */
-    sources?: { id: string; name: string; cadence: string; stale: boolean; values_public: boolean }[]
+    sources?: { id: string; name: string; cadence: string; stale: boolean; paused?: boolean; values_public: boolean }[]
   }
   runs: Run[]
   attribution: { source_id: string; attribution: string }[]

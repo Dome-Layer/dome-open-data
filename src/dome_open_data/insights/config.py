@@ -116,6 +116,8 @@ class InsightsConfig(_Strict):
         for source_id in sorted(self.source_ids()):
             if source_id not in sources:
                 raise ValueError(f"insights.yaml names {source_id}, which is not in the registry")
+            if sources[source_id].paused:
+                continue  # skipped when read, so resuming it needs no change here
             if not licence.values_allowed(sources[source_id]):
                 raise licence.LicenceError(
                     f"insights.yaml names {source_id}, whose licence does not allow values"

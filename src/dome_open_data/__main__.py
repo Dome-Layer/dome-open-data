@@ -31,6 +31,8 @@ def _source(args: argparse.Namespace) -> Source:
 
 async def _run(args: argparse.Namespace) -> None:
     source = _source(args)
+    if source.paused:
+        raise RuntimeError(f"{source.id} is paused in the registry; nothing was collected")
     if source.connector == "alfred":
         # Dated by the publisher, so --force means nothing here: a run fetches what is new.
         async with new_client() as client:
@@ -249,7 +251,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "ids":
         sources = load_registry(Path(args.registry)).values()
-        selected = [s.id for s in sources if not args.cadence or s.cadence == args.cadence]
+        selected = [
+            s.id
+            for s in sources
+            if not s.paused and (not args.cadence or s.cadence == args.cadence)
+        ]
         print(json.dumps(sorted(selected)))
         return 0
     commands_run = {

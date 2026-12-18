@@ -63,6 +63,8 @@ class Source(BaseModel):
     keep_raw: bool
     expected_staleness_days: int = Field(gt=0)
     licence: Licence
+    # On hold: not collected, never stale, and none of its values may be published.
+    paused: bool = False
     options: dict[str, Any] = Field(default_factory=dict)
 
     @model_validator(mode="after")

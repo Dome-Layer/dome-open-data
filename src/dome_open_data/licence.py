@@ -3,7 +3,7 @@
 A source contributes observation values to anything public (the ledger, the dashboard JSON, any
 future `public/` object) only if its registry entry allows reuse: `commercial_ok: "yes"`, which is
 also how a public-domain source is entered. Every other source (`ask`, `no`) contributes counts
-and provenance only. Decided 2026-11-25 (Phase 2A step 2).
+and provenance only, and so does a `paused` one. Decided 2026-11-25 (Phase 2A step 2).
 
 How it is enforced, so it does not rest on anyone remembering it:
 
@@ -34,16 +34,22 @@ class LicenceError(RuntimeError):
 
 
 def values_allowed(source: Source) -> bool:
-    """True only where the licence allows republishing the data itself."""
-    return source.licence.commercial_ok == "yes"
+    """True only where the licence allows republishing the data itself, and never while the
+    source is paused."""
+    return source.licence.commercial_ok == "yes" and not source.paused
+
+
+def _refusal(source: Source) -> str:
+    if source.paused:
+        return f"{source.id} is paused"
+    return f"{source.id} is {source.licence.commercial_ok!r} under {source.licence.name}"
 
 
 def value_block(source: Source, values: Any, **fields: Any) -> dict[str, Any]:
     """A value block for a public payload, refused at once for a source that may not publish."""
     if not values_allowed(source):
         raise LicenceError(
-            f"{source.id} is {source.licence.commercial_ok!r} under {source.licence.name}: "
-            "it may contribute counts to a public object, never values"
+            f"{_refusal(source)}: it may contribute counts to a public object, never values"
         )
     return {
         **fields,
@@ -79,10 +85,7 @@ def check_public(payload: Any, sources: Mapping[str, Source]) -> int:
         if source is None:
             raise LicenceError(f"{path}: {source_id!r} is not in the registry")
         if not values_allowed(source):
-            raise LicenceError(
-                f"{path}: {source_id} is {source.licence.commercial_ok!r} under "
-                f"{source.licence.name}, so its values may not be published"
-            )
+            raise LicenceError(f"{path}: {_refusal(source)}, so its values may not be published")
         if block.get("attribution") != source.licence.attribution:
             raise LicenceError(
                 f"{path}: the attribution must be the registry's for {source_id}, "

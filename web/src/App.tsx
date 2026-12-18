@@ -48,7 +48,9 @@ export function App() {
 
 export function Body({ data }: { data: Dashboard }) {
   const t = data.collector.totals
-  const upToDate = t.sources - t.stale
+  const paused = t.paused ?? 0
+  const active = t.sources - paused
+  const upToDate = active - t.stale
   return (
     <div className="od-layout">
       <main id="main" className="od-main">
@@ -63,7 +65,8 @@ export function Body({ data }: { data: Dashboard }) {
             <span className="od-dot" aria-hidden="true">
               <span className="od-pulse" />
             </span>
-            {t.stale ? `${t.stale} of ${t.sources} sources overdue` : `Collector healthy · ${upToDate} of ${t.sources} up to date`}
+            {t.stale ? `${t.stale} of ${active} sources overdue` : `Collector healthy · ${upToDate} of ${active} up to date`}
+            {paused ? ` · ${paused} paused` : ''}
           </span>
         </div>
 
@@ -248,7 +251,7 @@ function Rail({ data }: { data: Dashboard }) {
               <span className="od-run-name">
                 {r.name}
                 {r.cadence ? ` · ${r.cadence}` : ''}
-                {r.valuesPublic ? '' : ' (counts only)'}
+                {r.paused ? ' (paused)' : r.valuesPublic ? '' : ' (counts only)'}
               </span>
               <ol className="od-days" aria-label={`${r.name}, runs by day`}>
                 {r.days.map((d) => (

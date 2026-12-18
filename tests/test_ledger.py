@@ -111,6 +111,7 @@ def test_the_as_of_and_store_totals_are_there(storage: Storage) -> None:
     assert built["totals"] == {
         "sources": 1,
         "stale": 0,
+        "paused": 0,
         "vintages": 1,
         "series": 0,
         "rows_newest_vintage": 1000,
@@ -292,3 +293,13 @@ def test_the_whole_object_stays_small(storage: Storage) -> None:
     body = ledger.serialise(build(storage, sources))
 
     assert len(body) < 64 * 1024
+
+
+def test_a_paused_source_is_listed_as_paused_and_never_as_stale(storage: Storage) -> None:
+    source = make_source().model_copy(update={"paused": True})
+
+    built = build(storage, [source])
+
+    assert built["sources"][0]["paused"] is True
+    assert built["sources"][0]["stale"] is False
+    assert (built["totals"]["paused"], built["totals"]["stale"]) == (1, 0)

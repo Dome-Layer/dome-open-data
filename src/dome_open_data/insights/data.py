@@ -185,6 +185,9 @@ class Reader:
     def source(self, source_id: str) -> Source:
         if source_id not in self.sources:
             raise DataError(f"{source_id} is not in the registry")
+        if self.sources[source_id].paused:
+            # Not a fault: whatever needs this source is skipped until it is resumed.
+            raise DataError(f"{source_id} is paused")
         return self.sources[source_id]
 
     async def snapshot(self, source_id: str, vintage: date | None = None) -> Snapshot:

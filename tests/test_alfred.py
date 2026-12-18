@@ -56,6 +56,7 @@ def source() -> Source:
     registry = load_registry(ROOT / "sources.yaml")
     entry = registry["fred_alfred"].model_dump()
     entry["endpoint"] = "https://alfred.test/"
+    entry["paused"] = False
     entry["rate_limit"] = {"per_second": 1000}
     entry["options"] = {"series": ["GDPC1"]}
     return Source.model_validate(entry)

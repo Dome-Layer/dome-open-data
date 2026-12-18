@@ -29,6 +29,16 @@ describe('the dashboard', () => {
     expect(screen.getByRole('button', { name: 'Q1 2008' }).getAttribute('aria-pressed')).toBe('true')
   })
 
+  it('leaves the flagship out when there is none, and names a paused source', () => {
+    const alfred = { id: 'fred_alfred', name: 'ALFRED', cadence: 'daily', stale: false, paused: true, values_public: false }
+    const sources = [...data.collector.sources!.filter((s) => s.id !== alfred.id), alfred]
+    const collector = { ...data.collector, sources, totals: { ...data.collector.totals, paused: 1 } }
+    const { container } = render(<Body data={{ ...data, flagship: null, collector }} />)
+    expect(container.querySelector('.od-flagship')).toBeNull()
+    expect(container.querySelector('.od-pill')!.textContent).toBe('Collector healthy · 10 of 10 up to date · 1 paused')
+    expect(container.textContent).toContain('ALFRED · daily (paused)')
+  })
+
   it('credits each source once, in the registry wording', () => {
     const { container } = render(<Body data={data} />)
     const text = container.querySelector('.od-attrib')!.textContent!

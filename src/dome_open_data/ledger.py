@@ -101,6 +101,7 @@ class SourceLedger:
             "age_days": self.freshness.age_days,
             "staleness_limit_days": self.freshness.limit_days,
             "stale": self.freshness.stale,
+            "paused": self.source.paused,
             "never_collected": newest is None,
             "series": self.series,
             "rows": self.rows,
@@ -123,6 +124,7 @@ async def source_ledger(storage: Storage, source: Source, today: date) -> Source
         vintage=newest,
         age_days=(today - newest).days if newest else None,
         limit_days=source.expected_staleness_days,
+        paused=source.paused,
     )
     runs = await catalog.recent_runs(storage, source.id, limit=RECENT_RUNS)
     rows = next(
@@ -157,6 +159,7 @@ async def build(
         "totals": {
             "sources": len(entries),
             "stale": sum(1 for e in entries if e.freshness.stale),
+            "paused": sum(1 for e in entries if e.source.paused),
             "vintages": sum(len(e.vintages) for e in entries),
             "series": sum(e.series or 0 for e in entries),
             "rows_newest_vintage": sum(e.rows or 0 for e in entries),

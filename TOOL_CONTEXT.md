@@ -145,6 +145,11 @@ Two rules the code enforces, both in `tests/test_ledger.py`:
 
 ### ALFRED (`fred_alfred`, Phase 2A step 1, 2026-11-25)
 
+**Paused since 2026-12-17** (`paused: true` in `sources.yaml`), decided by Francesco while the terms
+for reuse are confirmed: nothing is collected and no US figure is published. Removing that line
+resumes both, and the first run afterwards collects the publication dates missed in between. The
+rest of this section describes how it works when it runs.
+
 Every published version of a US series, from the St. Louis Fed's archive, with no key. Code in
 `src/dome_open_data/connectors/alfred.py` (requests and parsing) and `alfred.py` (the store).
 
@@ -393,7 +398,7 @@ organisation ones: nothing deploys, and an environment with reviewers would stal
   (publisher codes that differ from ISO). A code that matches nothing fails the build.
 
 ### Registry schema
-As in `dome-docs/sprints/SPRINT_OD_OPEN_DATA.md`, plus four fields:
+As in `dome-docs/sprints/SPRINT_OD_OPEN_DATA.md`, plus five fields:
 - `publisher`, `dataset`: build the storage paths; `id` must equal `{publisher}_{dataset}`
 - `dialect`: which API flavour or file layout a connector speaks: `worldbank` (`rest`); `imf`,
   `ecb` (`sdmx`); `pinksheet`, `wpp`, `pwt`, `maddison` (`bulk_file`)
@@ -405,6 +410,9 @@ As in `dome-docs/sprints/SPRINT_OD_OPEN_DATA.md`, plus four fields:
   (`xlsx` or `gzip`, checked by magic bytes), `sheet`, `series`, `exclude`, `loc_types`,
   `projection_from`, `geo`
 - `change_signal` adds `dataset_version` (IMF flow versions, dataverse dataset version)
+- `paused` (default false): the source is on hold. No schedule collects it, `run` refuses it, it is
+  never stale, and the licence gate refuses its values. `insights.yaml` may keep naming it: the
+  scan, the key figures and the flagship panel skip it. What is already in the store stays there
 
 Quote `"yes"` / `"no"` in `commercial_ok`: YAML 1.1 reads them as booleans (the loader maps a
 boolean back, but quoting keeps the file honest).

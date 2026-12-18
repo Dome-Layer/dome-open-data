@@ -76,14 +76,14 @@ class Candidate:
 
     @property
     def fingerprint(self) -> str:
-        """Same id and the same figures means the same finding, so its checked text may be kept."""
+        """Same id and the same figures means the same finding."""
         body = json.dumps(
             [self.id, [[f.id, f.value] for f in self.figures]], sort_keys=True, default=str
         )
         return hashlib.sha256(body.encode()).hexdigest()[:16]
 
-    def for_model(self) -> dict[str, Any]:
-        """The only thing the writer sees: no store access, no raw series, nothing to add up."""
+    def facts(self) -> dict[str, Any]:
+        """The finding in short, with every figure's meaning: what a governance event hashes."""
         return {
             "id": self.id,
             "tag": self.tag,
@@ -307,8 +307,10 @@ async def moves(reader: Reader, family: Family) -> list[Candidate]:
         b.change(
             "step_pct", step_from, step_to, f"the largest single step in {name(top)}, in one go"
         )
+        # A step can go against the whole move: then it is the largest step, not "most of it".
+        how = "Most of it came in one step" if step * change > 0 else "The largest step went back"
         summary += (
-            f" Most of it came in one step, between the observations of "
+            f" {how}, between the observations of "
             f"{fig.show_date(step_from[0], b.granularity)} and "
             f"{fig.show_date(step_to[0], b.granularity)}: {fig.signed_pct(step)}."
         )

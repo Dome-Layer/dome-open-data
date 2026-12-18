@@ -15,13 +15,6 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
-class Writer(_Strict):
-    model: str = Field(min_length=1)
-    effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
-    max_tokens: int = Field(default=16000, gt=0)
-    fallbacks: Literal["default", "none"] = "default"
-
-
 class Shortlist(_Strict):
     size: int = Field(default=6, gt=0)
     per_detector: int = Field(default=2, gt=0)
@@ -89,7 +82,6 @@ class Flagship(_Strict):
 
 
 class InsightsConfig(_Strict):
-    writer: Writer
     shortlist: Shortlist = Shortlist()
     families: list[Family] = []
     records: Records

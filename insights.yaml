@@ -1,21 +1,11 @@
-# The insights stage: what the scan looks at, which model writes, and what the dashboard shows.
+# The insights stage: what the scan looks at, and what the dashboard shows.
 #
-# Everything a reader sees on the dashboard is decided here or computed from the store. The
-# model only words a shortlist of candidates the code has already found and measured; the checker
-# then proves every number it wrote against the data (TOOL_CONTEXT.md, "Insights").
+# Everything a reader sees on the dashboard is decided here or computed from the store. Code
+# words the findings too, and the checker proves every number in them against the data
+# (TOOL_CONTEXT.md, "Insights"). No AI model is called.
 #
 # Only sources whose licence allows values (`commercial_ok: "yes"`) may appear below: the
 # loader refuses any other, and the licence gate refuses the write if one slips through.
-
-writer:
-  # The model id is configuration, never code. Opus 5.5 by default; cost is one request per
-  # collection, on the shortlist only, and none at all when the shortlist has not changed.
-  model: claude-opus-5-5
-  effort: medium
-  max_tokens: 16000
-  # Server-side fallback on a refusal (beta), so a declined request is retried on Anthropic's
-  # recommended model instead of leaving the dashboard without text.
-  fallbacks: default
 
 shortlist:
   size: 6

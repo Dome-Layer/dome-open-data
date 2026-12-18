@@ -10,6 +10,7 @@ public repository. The model is never called here: every draft is written by the
 
 import json
 import shutil
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
@@ -323,79 +324,29 @@ def test_the_config_may_not_name_an_ask_source(registry: dict[str, Source], tmp_
         insights_config.load(tmp_path / "insights.yaml", registry)
 
 
-# --- Writer --------------------------------------------------------------------------------
-
-
-def test_the_writer_sees_only_the_shortlist_and_the_configured_model(
-    storage: Storage, registry: dict[str, Source], config: insights_config.InsightsConfig
-) -> None:
-    chosen = [candidates(storage, registry, config)[BRL]]
-    body = write.request(chosen, config.writer)
-    assert body["model"] == config.writer.model == "claude-opus-5-5"
-    assert body["output_config"]["format"]["type"] == "json_schema"
-    assert body["output_config"]["effort"] == "medium"
-    assert body["fallbacks"] == "default" and body["betas"] == [write.FALLBACK_BETA]
-    sent = json.loads(body["messages"][0]["content"].split("\n", 1)[1])
-    assert sent == [chosen[0].for_model()]
-    # No series, no store keys, nothing to add up: only meanings and display strings.
-    assert set(sent[0]) == {"id", "tag", "subject", "finding", "figures"}
-    assert all(set(f) == {"id", "meaning", "display"} for f in sent[0]["figures"])
-
-
-def test_an_answer_in_another_shape_is_an_error() -> None:
-    with pytest.raises(write.WriterError):
-        write.parse('{"cards": []}')
-
-
 # --- The dashboard -------------------------------------------------------------------------
 
 
-class Model:
-    """Stands in for Claude: answers with the canvas text for every candidate it knows."""
-
-    def __init__(self, override: dict[str, tuple[str, str]] | None = None) -> None:
-        self.calls: list[dict[str, Any]] = []
-        self.override = override or {}
-
-    async def __call__(self, body: dict[str, Any]) -> tuple[str, str, int, int]:
-        self.calls.append(body)
-        sent = json.loads(body["messages"][0]["content"].split("\n", 1)[1])
-        out = []
-        for item in sent:
-            if item["id"] in CANVAS:
-                tag, headline, text = CANVAS[item["id"]]
-                headline, text = self.override.get(item["id"], (headline, text))
-                out.append(
-                    {
-                        "candidate_id": item["id"],
-                        "tag": tag,
-                        "headline": headline,
-                        "body": text,
-                        "figures_used": [f["id"] for f in item["figures"]][:3],
-                    }
-                )
-        return json.dumps({"insights": out}), "claude-opus-5-5", 1200, 400
-
-
-def build(storage: Storage, registry: dict[str, Source], config: Any, model: Any) -> Any:
-    return sync(dashboard.build(storage, registry, config, MOMENT, call=model))
+def build(storage: Storage, registry: dict[str, Source], config: Any) -> Any:
+    return sync(dashboard.build(storage, registry, config, MOMENT))
 
 
 def test_the_dashboard_publishes_the_three_canvas_insights_through_the_gate(
     storage: Storage, registry: dict[str, Source], config: insights_config.InsightsConfig
 ) -> None:
-    model = Model()
-    built, outcome = build(storage, registry, config, model)
-    assert len(model.calls) == 1
+    built, outcome = build(storage, registry, config)
     published = {item["id"]: item for item in built["insights"]}
-    assert set(published) == {BRL, EURUSD, ENERGY}
+    assert {BRL, EURUSD, ENERGY} <= set(published)
     for item in published.values():
         assert item["figures_checked"] == f"figures checked: {item['total']} of {item['total']}"
-        assert item["written_by"] == "claude-opus-5-5"
+        assert item["written_by"] == "code"
     assert published[ENERGY]["caveat"] == scan.PATTERN_CAVEAT
-    # Everything else on the shortlist had no text, so it is listed as dropped, without text.
-    assert built["generated"]["dropped"] == outcome.dropped == len(built["dropped"])
-    assert all(set(d) == {"id", "tag", "problems", "figures_checked"} for d in built["dropped"])
+    assert built["dropped"] == [] and built["generated"] == {
+        "shortlisted": outcome.shortlisted,
+        "published": outcome.shortlisted,
+        "dropped": 0,
+        "written_by": "code",
+    }
     assert [k["label"] for k in built["key_figures"]] == [k.label for k in config.key_figures]
 
     written = sync(dashboard.publish(storage, built, registry))
@@ -414,54 +365,49 @@ def test_the_dashboard_publishes_the_three_canvas_insights_through_the_gate(
     key = sync(dashboard.write_events(storage, outcome, MOMENT))
     assert key is not None and key.startswith(dashboard.GOVERNANCE_PREFIX)
     events = json.loads(sync(storage.get(key)) or b"[]")
-    assert {e["action_type"] for e in events} == {"insight_published", "insight_dropped"}
+    assert {e["action_type"] for e in events} == {"insight_published"}
     assert all(e["agent_id"] == "open-data" for e in events)
-    assert sum(e["action_type"] == "insight_published" for e in events) == 3
+    assert len(events) == outcome.published == len(published)
 
 
-def test_a_wrong_figure_from_the_model_is_dropped_and_the_rest_publish(
-    storage: Storage, registry: dict[str, Source], config: insights_config.InsightsConfig
+def test_a_wrong_figure_drops_the_insight_and_the_rest_publish(
+    storage: Storage,
+    registry: dict[str, Source],
+    config: insights_config.InsightsConfig,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    wrong = (CANVAS[EURUSD][1], CANVAS[EURUSD][2].replace("1.0939", "1.0893"))
-    built, outcome = build(storage, registry, config, Model({EURUSD: wrong}))
-    assert {item["id"] for item in built["insights"]} == {BRL, ENERGY}
-    dropped = {d["id"]: d for d in built["dropped"]}
-    assert dropped[EURUSD]["figures_checked"] == "figures checked: 5 of 6"
+    card = write.card
+
+    def slip(candidate: scan.Candidate, named: dict[str, write.Name]) -> checker.Draft:
+        draft: checker.Draft = card(candidate, named)
+        if candidate.id == EURUSD:
+            return replace(draft, headline=draft.headline.replace("1.0939", "1.0893"))
+        return draft
+
+    monkeypatch.setattr(write, "card", slip)
+    built, outcome = build(storage, registry, config)
+    assert {BRL, ENERGY} <= {item["id"] for item in built["insights"]}
+    (dropped,) = built["dropped"]
+    assert dropped["id"] == EURUSD and dropped["figures_checked"] == "figures checked: 6 of 7"
+    assert "1.0893" not in json.dumps(built)  # the text that failed is never published
     event = next(e for e in outcome.events if e["metadata"]["candidate_id"] == EURUSD)
     assert event["action_type"] == "insight_dropped"
     assert "'1.0893' matches no figure of the candidate" in event["rules_triggered"]
 
 
-def test_unchanged_findings_keep_their_checked_text_without_a_model_call(
-    storage: Storage, registry: dict[str, Source], config: insights_config.InsightsConfig
+def test_a_finding_that_cannot_be_worded_costs_only_itself(
+    storage: Storage,
+    registry: dict[str, Source],
+    config: insights_config.InsightsConfig,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    first, _ = build(storage, registry, config, Model())
-    sync(dashboard.publish(storage, first, registry))
+    def broken(card: Any) -> Any:
+        raise ValueError("no change to describe")
 
-    model = Model()
-    again, outcome = build(storage, registry, config, model)
-    assert outcome.kept == 3
-    # Only the candidates that had no text last time go to the model; the three are kept.
-    sent = {
-        c["id"]
-        for call in model.calls
-        for c in json.loads(call["messages"][0]["content"].split("\n", 1)[1])
-    }
-    assert sent.isdisjoint({BRL, EURUSD, ENERGY})
-    assert [i["headline"] for i in again["insights"]] == [i["headline"] for i in first["insights"]]
-
-
-def test_a_writer_failure_still_publishes_and_says_so(
-    storage: Storage, registry: dict[str, Source], config: insights_config.InsightsConfig
-) -> None:
-    async def down(body: dict[str, Any]) -> tuple[str, str, int, int]:
-        raise write.WriterError("the writer request failed: HTTP 529")
-
-    built, outcome = build(storage, registry, config, down)
-    assert built["insights"] == []
-    assert built["generated"]["writer_error"] == outcome.writer_error
-    assert built["key_figures"]
-    assert sync(dashboard.publish(storage, built, registry)) > 0
+    monkeypatch.setitem(write.PATTERNS, "lead_lag", broken)
+    built, _ = build(storage, registry, config)
+    assert [d["id"] for d in built["dropped"]] == [ENERGY]
+    assert {BRL, EURUSD} <= {item["id"] for item in built["insights"]}
 
 
 # --- ALFRED: revisions and the flagship panel ----------------------------------------------
@@ -537,11 +483,11 @@ def test_a_paused_source_is_held_but_never_shown(
         "fred_alfred": registry["fred_alfred"].model_copy(update={"paused": True}),
     }
     live = {**registry, "fred_alfred": registry["fred_alfred"].model_copy(update={"paused": False})}
-    before, _ = build(with_gdp, live, config, Model())
+    before, _ = build(with_gdp, live, config)
     assert before["flagship"]["source_id"] == "fred_alfred"
     sync(dashboard.publish(with_gdp, before, live))
 
-    built, _ = build(with_gdp, paused, config, Model())
+    built, _ = build(with_gdp, paused, config)
     sync(dashboard.publish(with_gdp, built, paused))
     assert built["flagship"] is None
     assert built["insights"] and built["key_figures"]

@@ -87,8 +87,10 @@ export interface Dashboard {
     shortlisted: number
     published: number
     dropped: number
-    model: string | null
-    writer_error: string | null
+    /** 'code' once the collector words the insights itself; absent while an AI model writes them. */
+    written_by?: string
+    model?: string | null
+    writer_error?: string | null
   }
   key_figures: KeyFigure[]
   insights: Insight[]

@@ -83,7 +83,9 @@ export function Body({ data }: { data: Dashboard }) {
             <h2 id="ins-h" className="od-h2">
               Latest insights
             </h2>
-            <span className="od-sub">Written by AI from {grouped(t.series)} series, every figure checked by code</span>
+            <span className="od-sub">
+              Written by {byCode(data) ? 'code' : 'AI'} from {grouped(t.series)} series, every figure checked {byCode(data) ? 'against the data' : 'by code'}
+            </span>
           </div>
           {data.generated.writer_error ? (
             <p className="od-notice" role="status">
@@ -143,6 +145,11 @@ export function readLabel(key: string): string {
   if (m) return `${m[1].replace('__', '_')} ${m[2]}`
   const alfred = /series=([A-Z0-9]+)/.exec(key)
   return alfred ? `ALFRED ${alfred[1]}` : key.split('/').slice(-2).join('/')
+}
+
+/** Who words the insights is in the data, so the page is right before and after the collector changes. */
+export function byCode(data: Dashboard): boolean {
+  return data.generated.written_by === 'code'
 }
 
 function InsightCard({ insight, delay }: { insight: Insight; delay: number }) {
@@ -295,7 +302,12 @@ function Rail({ data }: { data: Dashboard }) {
           {[
             ['Collect.', 'Each source on its schedule, a dated version, a checksum per file. Nothing is overwritten.'],
             ['Scan.', 'Code compares every series with its past: moves, records, breaks, revisions.'],
-            ['Write.', 'Claude writes up the strongest few, from that shortlist only.'],
+            [
+              'Write.',
+              byCode(data)
+                ? 'Code puts the strongest few into fixed sentences. No AI writes them.'
+                : 'Claude writes up the strongest few, from that shortlist only.',
+            ],
             ['Check.', 'Code recomputes every figure in the text. One mismatch and the insight is dropped.'],
           ].map(([title, body], i) => (
             <li key={title}>
@@ -314,7 +326,12 @@ function Rail({ data }: { data: Dashboard }) {
         <p>
           {[...new Set(data.attribution.map((a) => a.attribution))].join(' ')}
         </p>
-        <p>Insights are written by AI ({data.generated.model ?? 'a Claude model'}) and checked by code. They describe the data; they are not advice.</p>
+        <p>
+          {byCode(data)
+            ? 'Insights are written and checked by code, without an AI model.'
+            : `Insights are written by AI (${data.generated.model ?? 'a Claude model'}) and checked by code.`}{' '}
+          They describe the data; they are not advice.
+        </p>
       </div>
     </aside>
   )

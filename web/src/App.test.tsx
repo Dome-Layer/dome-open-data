@@ -51,6 +51,20 @@ describe('the dashboard', () => {
     expect(screen.getByText(/One more insight failed the figure check and was not published/)).toBeTruthy()
   })
 
+  it('says who writes the insights, as the data has it', () => {
+    const ai = render(<Body data={data} />).container
+    expect(ai.textContent).toContain('Written by AI from')
+    expect(ai.textContent).toContain('Insights are written by AI (claude-opus-5-5) and checked by code. They describe')
+    cleanup()
+
+    const { shortlisted, published, dropped } = data.generated
+    const now = { ...data, generated: { shortlisted, published, dropped, written_by: 'code' } }
+    const code = render(<Body data={now} />).container
+    expect(code.textContent).toContain('Written by code from')
+    expect(code.textContent).toContain('Insights are written and checked by code, without an AI model. They describe')
+    expect(code.textContent).not.toMatch(/Claude|by AI/)
+  })
+
   it('reads an evidence key as source and version', () => {
     expect(readLabel('clean/economy/ecb__fx/vintage=2026-11-26/part-0.parquet')).toBe('ecb_fx 2026-11-26')
   })

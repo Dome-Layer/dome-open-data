@@ -60,17 +60,15 @@ Francesco, for now. Who else it serves is decided at Gate 3 (monetisation direct
 - **Frontend:** none
 - **Backend:** Python 3.12 package `dome_open_data` (`src/` layout, run with `PYTHONPATH=src`), run by GitHub Actions; no server
 - **Database:** none. Cloudflare R2 bucket `dome-open-data` (private, r2.dev URL off, no custom domain) holding Parquet; DuckDB as the query engine
-- **Key libraries:** `httpx` (async HTTP), `obstore` (async object storage: R2 via S3, local, memory), `pyarrow` (Parquet), `duckdb` (verify and query), `pydantic` (registry schema), `pyyaml`, `anthropic` (the insights writer only)
+- **Key libraries:** `httpx` (async HTTP), `obstore` (async object storage: R2 via S3, local, memory), `pyarrow` (Parquet), `duckdb` (verify and query), `pydantic` (registry schema), `pyyaml`
 - **Hosting:** GitHub-hosted runners (free on a public repo); R2 free tier (10 GB, no egress fees)
 
 ### LLM usage
-One call per collection, in the insights stage (Phase 2A step 3, below): Claude words a shortlist
-of findings the code has already measured, and code then proves every figure it wrote. Model and
-effort come from `insights.yaml` (`claude-opus-5-5`, effort `medium`, server-side fallback
-`default` on a refusal), through the Anthropic SDK with structured output (JSON schema). The model
-never reads the store and never does arithmetic. The DOME LLM abstraction (DA-004, in `dome-core`)
-is not used: this repo does not depend on `dome-core`, the call is a single batch request with no
-user input, and the checker, not the abstraction, is what makes it safe.
+None. Claude worded the insights from 2026-11-26 until December 2026; code does it now
+(`insights/write.py`). Why: code proved every number in a text but not the words around the numbers
+("fell" for a rise, a value with another date), and the check of free sentences tried on 2026-12-18
+refused 3 of the model's first 5 texts although they were true, while false sentences still got
+past it. Decided by Francesco on 2026-12-18. A model may return to choose findings, not to word them.
 
 ### Data handling
 - **What data enters the tool:** published open statistics only. No user data, no personal data.
@@ -244,11 +242,12 @@ sources contribute counts and provenance only. `src/dome_open_data/licence.py`:
    pattern is not discounted), a record in a `prominent` series counts double, one candidate per
    group (the euro falling against twenty currencies is one story), never the same series twice,
    at most 2 per detector, 6 in all.
-2. **Write** (`write.py`). The shortlist JSON goes to the model: per candidate an id, tag, subject,
-   a finding written by code and each figure's meaning and display string. No series, no keys.
-   Structured output returns tag, headline, body and the figure ids used. A finding whose id and
-   figures are unchanged since the last dashboard keeps its checked text and is not sent again, so a
-   quiet day costs nothing.
+2. **Write** (`write.py`). One fixed sentence pattern per detector, filled with the candidate's own
+   figures in their display form. The direction comes from the sign of a figure, a ranking from the
+   detector that found it, and each value stands beside its own date. `READABLE` holds the titles
+   that read badly in a sentence ("Coal, Australian" becomes "Australian coal"): give a new World
+   Bank series with a comma in its title a name there. Every text is worded
+   afresh on every run; nothing is kept from the last dashboard.
 3. **Check** (`check.py`). (a) Every object the candidate read is read again by a `Reader` of the
    checker's own and must hash the same; every figure's recipe is evaluated again with arithmetic
    written separately from the detectors, and must agree. (b) Every number, date, month, quarter,
@@ -275,13 +274,9 @@ rate, 2.00% since 11 June 2025, to 2.25% on 17 June and 2.50% on 16 September; E
 currencies" is refused**: the store holds 44 ECB currencies but 15 are no longer fixed, so the
 move is the largest of 29, and the test asserts the 44 is dropped.
 
-**First real call (local, `--print`, 2026-11-26):** 6 shortlisted, 6 written by
-`claude-opus-5-5`, 6 published, 0 dropped; 4,885 input and 1,752 output tokens, about $0.06;
-106 KiB of JSON.
-
 **Governance events.** Each published or dropped insight leaves one row in the canonical
 `governance_events` shape (agent `open-data`, `insight_published` or `insight_dropped`,
-`input_hash` of the candidate as sent, the problems as `rules_triggered`, checked over total as
+`input_hash` of the candidate, the problems as `rules_triggered`, checked over total as
 `confidence`, the Actions run id as `workflow_run_id`), written as one JSON object per run under
 `catalog/governance/agent=open-data/` in the private bucket. They do **not** reach the production
 `governance_events` table: that needs the Supabase secret key as a secret of this public
@@ -380,8 +375,7 @@ n/a.
 - `R2_ACCESS_KEY_ID`: R2 token, Object Read & Write scoped to the bucket (secret)
 - `R2_SECRET_ACCESS_KEY`: secret
 - `R2_BUCKET`: `dome-open-data` (repository variable)
-- `ANTHROPIC_API_KEY`: the insights writer, scoped to `dome-open-data` (secret, set 2026-11-25).
-  Only the `dashboard` job receives it.
+- `ANTHROPIC_API_KEY`: no longer used since the insights are worded by code; the secret can be removed.
 - Phase 2+: `FRED_API_KEY`, `COMTRADE_API_KEY`, `EIA_API_KEY`, `OPENAQ_API_KEY`, `CDS_API_KEY` (secrets, added when the source is)
 
 In Actions these are **repository** secrets and a repository variable, not environment or
@@ -389,7 +383,7 @@ organisation ones: nothing deploys, and an environment with reviewers would stal
 
 ### Config files
 - `sources.yaml`: the source registry
-- `insights.yaml`: the insights stage: writer model and effort, shortlist size, families,
+- `insights.yaml`: the insights stage: shortlist size, families,
   thresholds, the lead and lag pairs, the `prominent` series, key figures, the flagship
 - `crosswalk/countries.csv`, `crosswalk/aggregates.csv`: country and aggregate codes, generated by
   `python -m dome_open_data crosswalk` from the UN WPP location list, the World Bank country API
@@ -546,6 +540,10 @@ schedules; `collect.yml` stays for collecting one source on demand.
 - **2026-12-16 (licence):** `LICENSE` added, all rights reserved, in the name of Francesco Prodomo,
   which is what the repository already was by default. `DATA_SOURCES.md` keeps the code, the
   publishers' statistics and DOME's own texts apart, and lists the samples stored here.
+- **2026-12-18 (code writes the insights):** the Claude writer, its configuration and the `anthropic`
+  dependency removed; `write.py` words each finding from fixed patterns and `dashboard.json` says
+  `written_by: "code"`. The check is unchanged, except that a year is no longer read out of a number
+  such as "+2000.0%".
 - **2026-11-27 (Phase 2A step 4, the dashboard app):** `web/` (Vite, React, dome-ui v1.8.0) on a
   Worker of its own reading `public/dashboard.json`; `collector.sources` added to that object for
   the run strip; `ci` job `web` and `deploy-web.yml` (staging on push, production by hand). Staging

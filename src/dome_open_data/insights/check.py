@@ -50,7 +50,8 @@ _DAY = re.compile(rf"\b(\d{{1,2}}) {_MONTH}(?: (\d{{4}}))?\b")
 _MONTH_YEAR = re.compile(rf"\b{_MONTH} (\d{{4}})\b")
 _QUARTER = re.compile(r"\bQ([1-4])(?: (\d{4}))?\b")
 _BARE_MONTH = re.compile(rf"\b{_MONTH}\b")
-_YEAR = re.compile(r"\b((?:19|20)\d{2})\b")
+# A year stands alone: the 2000 of "+2000.0%", "$2034.00" or "2000 per cent" is part of a number.
+_YEAR = re.compile(r"(?<![\w.,+\-\u2212$€£])((?:19|20)\d{2})\b(?![.,]\d)(?!\s?%|\s?per ?cent)")
 _NUMBER = re.compile(
     r"(?<![\w.,])([+\-\u2212])?[$€£]?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(\s?%|\s?per ?cent)?"
     r"(?![\w])"
@@ -60,13 +61,15 @@ _WORD = re.compile(r"\b(" + "|".join(NUMBER_WORDS) + r")\b", re.IGNORECASE)
 
 @dataclass(frozen=True, slots=True)
 class Draft:
-    """What the writer returns for one candidate."""
+    """The text for one candidate, as `write.py` words it."""
 
     candidate_id: str
     tag: str
     headline: str
     body: str
     figures_used: list[str]
+    # Names with a number in them ("Thai rice (5% broken)"), which are not figures to prove.
+    names: list[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)
@@ -237,6 +240,8 @@ def match(candidate: Candidate, draft: Draft, verdict: Verdict) -> None:
         if found := CAUSAL.search(part):
             verdict.problems.append(f"claims a cause: {found[0]!r}")
     for part in (draft.headline, draft.body):
+        for known in draft.names:
+            part = part.replace(known, " ")
         for mention in mentions(part):
             verdict.total += 1
             supporting = [f for f in candidate.figures if _supports(f, mention)]

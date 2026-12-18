@@ -1,176 +1,296 @@
-"""Stage 2, write: Claude words the shortlist, and does nothing else.
+"""Stage 2, write: code words the shortlist, one fixed pattern per detector.
 
-The model sees only the shortlist JSON (`Candidate.for_model`): what each detector found, in a
-sentence the code wrote, and each figure's meaning and display string. It never reads the store,
-never sees a raw series and is told not to do arithmetic; whatever it writes goes to the checker,
-which drops an insight for a single number it cannot prove.
+Every sentence is a pattern filled with the candidate's own figures, in the display the scan gave
+them. The direction comes from the sign of a figure, a ranking from the detector that found it,
+and each value is printed beside its own date, so a card can be stiff but not say more than the
+figures do. The card still goes through the check (`check.py`), which recomputes everything.
 
-One request per collection, for the whole shortlist, and none at all when every candidate's text
-can be kept from the previous dashboard (same finding, same figures). The model id and effort come
-from `insights.yaml`.
+**Why not a model.** Claude wrote these texts until December 2026. Code proved every number in
+them, but not the words around the numbers, and a check of free sentences that refused every false
+one while accepting the true ones could not be built (TOOL_CONTEXT.md, "Insights").
 """
 
-import json
-import logging
-import os
-from collections.abc import Awaitable, Callable
+import re
 from dataclasses import dataclass
-from typing import Any
+from datetime import date
 
 from dome_open_data.insights.check import Draft
-from dome_open_data.insights.config import Writer
-from dome_open_data.insights.scan import Candidate
+from dome_open_data.insights.data import DataError, Reader, Series
+from dome_open_data.insights.figures import Figure
+from dome_open_data.insights.scan import NAMES, Candidate
 
-log = logging.getLogger(__name__)
+WRITTEN_BY = "code"
 
-FALLBACK_BETA = "server-side-fallback-2026-07-01"
-
-SYSTEM = """\
-You write short insight cards for DOME Open Data, a public dashboard of official statistics \
-(ECB, World Bank, US federal agencies via ALFRED). Each card is read by a general business \
-reader in a few seconds.
-
-You receive a JSON shortlist. Each candidate has an id, a tag, a subject, a finding written by \
-code, and a list of figures, each with a meaning and a display string. For every candidate, \
-write one card.
-
-Rules, all of them checked by code after you; a card that breaks one is thrown away:
-- Use only the figures given for that candidate. Every number, date, month, quarter and year \
-you write must be one of its figures, written as its display string or rounded from it. Never \
-compute a new number: no differences, ratios, averages or percentages of your own.
-- Write numbers as digits, except you may write a count of weeks or months in words.
-- State what the data shows and nothing about why. Never claim a cause: no "because", "due \
-to", "drove", "led to", "triggered", "in response to" and the like. For a Pattern, say that one \
-thing followed another.
-- Plain British English. No em dashes or en dashes; use commas, full stops or colons.
-- Headline: one sentence, at most 100 characters, the finding a reader should remember.
-- Body: two or three sentences, at most 450 characters, with the figures that support it.
-- A Pattern candidate carries a caveat that the dashboard prints under the card; do not repeat \
-it in the body.
-- Echo the candidate's id and tag exactly, and list the ids of the figures you used.
-- No advice, no forecasts, no adjectives the figures do not support ("dramatic", "historic").
-"""
-
-SCHEMA: dict[str, Any] = {
-    "type": "object",
-    "properties": {
-        "insights": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "candidate_id": {"type": "string"},
-                    "tag": {"type": "string"},
-                    "headline": {"type": "string"},
-                    "body": {"type": "string"},
-                    "figures_used": {"type": "array", "items": {"type": "string"}},
-                },
-                "required": ["candidate_id", "tag", "headline", "body", "figures_used"],
-                "additionalProperties": False,
-            },
-        }
-    },
-    "required": ["insights"],
-    "additionalProperties": False,
+# Titles as they read in a sentence. A title that is not here is used as published.
+READABLE = {
+    "Crude oil, average": "crude oil (average)",
+    "Crude oil, Brent": "Brent crude oil",
+    "Crude oil, Dubai": "Dubai crude oil",
+    "Crude oil, WTI": "WTI crude oil",
+    "Coal, Australian": "Australian coal",
+    "Coal, South African": "South African coal",
+    "Natural gas, US": "US natural gas",
+    "Natural gas, Europe": "European natural gas",
+    "Liquefied natural gas, Japan": "Japanese liquefied natural gas",
+    "Coffee, Arabica": "Arabica coffee",
+    "Coffee, Robusta": "Robusta coffee",
+    "Tea, avg 3 auctions": "tea (auction average)",
+    "Tea, Colombo": "tea (Colombo auctions)",
+    "Tea, Kolkata": "tea (Kolkata auctions)",
+    "Tea, Mombasa": "tea (Mombasa auctions)",
+    "Rice, Thai 5%": "Thai rice (5% broken)",
+    "Rice, Thai 25%": "Thai rice (25% broken)",
+    "Rice, Thai A.1": "Thai rice (A.1 grade)",
+    "Rice, Viet Namese 5%": "Vietnamese rice (5% broken)",
+    "Wheat, US SRW": "US wheat (soft red winter)",
+    "Wheat, US HRW": "US wheat (hard red winter)",
+    "Banana, US": "bananas (US)",
+    "Banana, Europe": "bananas (Europe)",
+    "Orange": "oranges",
+    "Shrimps, Mexican": "Mexican shrimps",
+    "Sugar, EU": "sugar (EU)",
+    "Sugar, US": "sugar (US)",
+    "Sugar, world": "sugar (world)",
+    "Tobacco, US import u.v.": "tobacco (US imports)",
+    "Logs, Cameroon": "logs (Cameroon)",
+    "Logs, Malaysian": "Malaysian logs",
+    "Sawnwood, Cameroon": "sawnwood (Cameroon)",
+    "Sawnwood, Malaysian": "Malaysian sawnwood",
+    "Cotton, A Index": "cotton (A Index)",
+    "Rubber, RSS3": "rubber (RSS3 grade)",
+    "Rubber, TSR20": "rubber (TSR20 grade)",
+    "DAP": "DAP fertiliser",
+    "TSP": "TSP fertiliser",
+    "Aluminum": "aluminium",
+    "Iron ore, cfr spot": "iron ore",
+}
+UNITS = {
+    "bbl": "barrel",
+    "mt": "tonne",
+    "mmbtu": "million Btu",
+    "troy oz": "troy ounce",
+    "cubic meter": "cubic metre",
+    "dmtu": "dry metric tonne unit",
 }
 
 
-class WriterError(RuntimeError):
-    pass
-
-
 @dataclass(frozen=True, slots=True)
-class Written:
-    drafts: list[Draft]
-    model: str  # the model that actually served the request (a fallback may have)
-    input_tokens: int
-    output_tokens: int
+class Name:
+    """How a sentence names one series and shows its values."""
+
+    subject: str  # what rises or falls: "EUR/INR", "the price of Australian coal"
+    short: str  # "EUR/INR", "Australian coal"
+    before: str = ""  # "$"
+    after: str = ""  # " per tonne", said once per part
 
 
-# A request in, (text of the JSON answer, served model, input tokens, output tokens) out.
-Call = Callable[[dict[str, Any]], Awaitable[tuple[str, str, int, int]]]
+def name(series: Series) -> Name:
+    parts = series.series_id.split(".")
+    if parts[:2] == ["ecb", "fx"]:
+        return Name(f"EUR/{parts[2]}", f"EUR/{parts[2]}")
+    if series.series_id in NAMES:
+        return Name(f"the {NAMES[series.series_id]}", f"the {NAMES[series.series_id]}")
+    title = series.title
+    short = READABLE.get(title) or (title if title.isupper() else title[0].lower() + title[1:])
+    if title.endswith("index"):
+        return Name(f"the {short}", f"the {short}")
+    money, _, measure = series.unit.partition("/")
+    per = f" per {UNITS.get(measure, measure)}"
+    if money == "$" and measure:
+        return Name(f"the price of {short}", short, "$", per)
+    if money == "cents" and measure:
+        return Name(f"the price of {short}", short, "", f" cents{per}")
+    return Name(f"the price of {short}", short)
 
 
-def request(candidates: list[Candidate], writer: Writer) -> dict[str, Any]:
-    shortlist = [c.for_model() for c in candidates]
-    body: dict[str, Any] = {
-        "model": writer.model,
-        "max_tokens": writer.max_tokens,
-        "system": SYSTEM,
-        "messages": [
-            {
-                "role": "user",
-                "content": "Shortlist:\n" + json.dumps(shortlist, ensure_ascii=False, indent=1),
-            }
+async def names(candidate: Candidate, reader: Reader) -> dict[str, Name]:
+    """Every series the candidate's figures speak of, by id."""
+    out: dict[str, Name] = {}
+    for figure in candidate.figures:
+        for key in ("ref", "from", "to"):
+            ref = figure.calc.get(key)
+            if not isinstance(ref, dict) or ref["series_id"] in out:
+                continue
+            sid = ref["series_id"]
+            if candidate.detector == "revision":
+                label = candidate.subject.rsplit(", ", 2)[0]
+                out[sid] = Name(label, label)
+                continue
+            snapshot = await reader.snapshot(ref["source_id"], date.fromisoformat(ref["vintage"]))
+            if sid not in snapshot.series:
+                raise DataError(f"{sid} is not in {ref['source_id']} {ref['vintage']}")
+            out[sid] = name(snapshot.series[sid])
+    return out
+
+
+class _Card:
+    """The figures of one candidate, as the pieces a pattern is filled with."""
+
+    def __init__(self, candidate: Candidate, named: dict[str, Name]) -> None:
+        self.figures = {f.id: f for f in candidate.figures}
+        self.named = named
+        self.said: set[str] = set()  # units already spelled out in this part
+
+    def __contains__(self, figure_id: str) -> bool:
+        return figure_id in self.figures
+
+    def __getitem__(self, figure_id: str) -> Figure:
+        return self.figures[figure_id]
+
+    def show(self, figure_id: str) -> str:
+        """The display, with "1 months" put right."""
+        return re.sub(r"^1 (week|month|day)s$", r"1 \1", self[figure_id].display)
+
+    def of(self, figure_id: str) -> Name:
+        calc = self[figure_id].calc
+        return self.named[(calc.get("ref") or calc["to"])["series_id"]]
+
+    def level(self, figure_id: str) -> str:
+        """ "$152.3 per tonne" the first time, "$147.1" after that."""
+        of = self.of(figure_id)
+        first = of.after not in self.said
+        self.said.add(of.after)
+        unit = of.after if first or not of.before else ""
+        return f"{of.before}{self[figure_id].display}{unit}"
+
+    def on(self, figure_id: str) -> str:
+        figure = self[figure_id]
+        return ("on " if figure.granularity == "day" else "in ") + figure.display
+
+    def at(self, value_id: str, date_id: str) -> str:
+        return f"{self.level(value_id)} {self.on(date_id)}"
+
+    def size(self, figure_id: str) -> str:
+        return self[figure_id].display.lstrip("+-\u2212")
+
+    def rose(self, figure_id: str) -> str:
+        """ "rose 14.2%" or "fell 5.1%"."""
+        return f"{_way(self[figure_id].value, 0)} {self.size(figure_id)}"
+
+    def up(self, figure_id: str) -> str:
+        """ "up 14.2%" or "down 5.1%"."""
+        rising = _way(self[figure_id].value, 0) == "rose"
+        return f"{'up' if rising else 'down'} {self.size(figure_id)}"
+
+
+def _way(new: float | str, old: float | str) -> str:
+    if float(new) == float(old):
+        raise ValueError("no change to describe")
+    return "rose" if float(new) > float(old) else "fell"
+
+
+def _move(c: _Card) -> tuple[str, list[str]]:
+    of = c.of("change_pct")
+    group = "currencies against the euro" if of.short.startswith("EUR/") else "commodity prices"
+    span = c.show("weeks" if "weeks" in c else "months")
+    body = [
+        f"{of.subject} went from {c.at('start_value', 'start_date')} to "
+        f"{c.at('end_value', 'end_date')}.",
+        f"The second largest move was in {c.of('runner_up_pct').short}, {c.up('runner_up_pct')}.",
+    ]
+    if "step_pct" in c:
+        body.append(
+            f"The largest single step in {of.short} was from "
+            f"{c.at('step_from_value', 'step_from_date')} to "
+            f"{c.at('step_to_value', 'step_to_date')}, {c.up('step_pct')}."
+        )
+    return (
+        f"{of.subject} {c.rose('change_pct')} in {span}, the largest move of "
+        f"{c['compared'].display} {group}",
+        body,
+    )
+
+
+def _record(c: _Card) -> tuple[str, list[str]]:
+    low = c["since_date"].calc["direction"] == "low"
+    of = c.of("value")
+    c.said.add(of.after)  # the headline says "$152.3", the body "per tonne": some names are long
+    headline = (
+        f"{of.subject} {'fell' if low else 'rose'} to {c.at('value', 'date')}, its "
+        f"{'lowest' if low else 'highest'} since {c['since_date'].display}"
+    )
+    c.said.clear()
+    body = [
+        f"The last time it was at least this {'low' if low else 'high'} was "
+        f"{c['since_date'].display}, when it stood at {c.level('since_value')}."
+    ]
+    if "recent_other_value" in c:
+        body.append(f"{of.subject} stood at {c.at('recent_other_value', 'recent_other_date')}.")
+    return headline, body
+
+
+def _jump(c: _Card) -> tuple[str, list[str]]:
+    of = c.of("step_pct")
+    return (
+        f"{of.subject} {c.rose('step_pct')} in one step, {c['ratio'].display} its usual "
+        "largest step",
+        [
+            f"{of.subject} went from {c.at('from_value', 'from_date')} to "
+            f"{c.at('to_value', 'to_date')}, with no observation in between."
         ],
-        "output_config": {
-            "effort": writer.effort,
-            "format": {"type": "json_schema", "schema": SCHEMA},
-        },
-    }
-    if writer.fallbacks == "default":
-        body["betas"] = [FALLBACK_BETA]
-        body["fallbacks"] = "default"
-    return body
-
-
-async def anthropic_call(body: dict[str, Any]) -> tuple[str, str, int, int]:
-    """The real request, through the Anthropic SDK. Needs `ANTHROPIC_API_KEY`."""
-    import anthropic
-
-    if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
-        raise WriterError("ANTHROPIC_API_KEY is not set")
-    client = anthropic.AsyncAnthropic()
-    try:
-        response = await client.beta.messages.create(**body)
-    except anthropic.APIStatusError as exc:
-        raise WriterError(f"the writer request failed: HTTP {exc.status_code}") from exc
-    except anthropic.APIConnectionError as exc:
-        raise WriterError("the writer request could not connect") from exc
-    finally:
-        await client.close()
-    if response.stop_reason == "refusal":
-        raise WriterError("the writer declined the request")
-    if response.stop_reason == "max_tokens":
-        raise WriterError("the writer ran out of tokens before finishing")
-    text = next((b.text for b in response.content if b.type == "text"), None)
-    if text is None:
-        raise WriterError("the writer returned no text")
-    return text, response.model, response.usage.input_tokens, response.usage.output_tokens
-
-
-def parse(text: str) -> list[Draft]:
-    try:
-        data = json.loads(text)
-        return [
-            Draft(
-                candidate_id=str(item["candidate_id"]),
-                tag=str(item["tag"]),
-                headline=str(item["headline"]).strip(),
-                body=str(item["body"]).strip(),
-                figures_used=[str(f) for f in item["figures_used"]],
-            )
-            for item in data["insights"]
-        ]
-    except (ValueError, KeyError, TypeError) as exc:
-        raise WriterError(f"the writer's answer is not the agreed shape: {exc}") from exc
-
-
-async def write(candidates: list[Candidate], writer: Writer, call: Call | None = None) -> Written:
-    if not candidates:
-        return Written([], writer.model, 0, 0)
-    text, served, tokens_in, tokens_out = await (call or anthropic_call)(
-        request(candidates, writer)
     )
-    drafts = parse(text)
-    log.info(
-        "insights written",
-        extra={
-            "model": served,
-            "candidates": len(candidates),
-            "drafts": len(drafts),
-            "input_tokens": tokens_in,
-            "output_tokens": tokens_out,
-        },
+
+
+def _revision(c: _Card) -> tuple[str, list[str]]:
+    what = f"{c.of('revision').subject} for {c['period'].display}"
+    measure = str(c["now"].calc["measure"]).replace("_", " ")
+    body = [
+        f"{what} was {c['was'].display} as published on {c['older_published'].display} and "
+        f"{c['now'].display} as published on {c['newer_published'].display}.",
+    ]
+    if measure != "level":
+        body.append(f"Both figures show the {measure}.")
+    return f"{what} was revised from {c['was'].display} to {c['now'].display}", body
+
+
+def _lead_lag(c: _Card) -> tuple[str, list[str]]:
+    keys = [i.removesuffix("_lag_months") for i in c.figures if i.endswith("_lag_months")]
+    lead, follower = keys[0], c.of("held_value").subject
+    steps, ways, last = [], [], c["held_value"].value
+    for i in [i for i in c.figures if re.fullmatch(r"change_\d+_value", i)]:
+        if c[i].value != last:  # a date on which the level was set again, unchanged, is no step
+            ways.append(_way(c[i].value, last))
+            steps.append(f"{ways[-1]} to {c.at(i, i.replace('_value', '_date'))}")
+            last = c[i].value
+    body = [
+        f"{c.of(f'{key}_pct').subject} went from {c.at(f'{key}_from_value', f'{key}_from_date')} "
+        f"to {c.at(f'{key}_to_value', f'{key}_to_date')}, {c.up(f'{key}_pct')}."
+        for key in keys
+    ]
+    body.append(f"{follower} had been {c['held_value'].display} since {c['held_since'].display}.")
+    body.append(f"It {', then '.join(steps)}.")
+    return (
+        f"{follower} {ways[0]} {c.show(f'{lead}_lag_months')} after "
+        f"{c.of(f'{lead}_pct').subject} {c.rose(f'{lead}_pct')}",
+        body,
     )
-    return Written(drafts, served, tokens_in, tokens_out)
+
+
+PATTERNS = {
+    "move": _move,
+    "record": _record,
+    "jump": _jump,
+    "revision": _revision,
+    "lead_lag": _lead_lag,
+}
+
+
+def _sentence(text: str) -> str:
+    return text[0].upper() + text[1:]
+
+
+def card(candidate: Candidate, named: dict[str, Name]) -> Draft:
+    headline, body = PATTERNS[candidate.detector](_Card(candidate, named))
+    return Draft(
+        candidate.id,
+        candidate.tag,
+        _sentence(headline),
+        " ".join(_sentence(s) for s in body),
+        figures_used=[],
+        # "Thai rice (5% broken)" is a name: its 5% is not a figure to prove.
+        names=[n.short for n in named.values() if re.search(r"\d", n.short)],
+    )
+
+
+async def write(candidate: Candidate, reader: Reader) -> Draft:
+    return card(candidate, await names(candidate, reader))

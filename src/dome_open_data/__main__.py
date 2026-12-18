@@ -132,8 +132,7 @@ async def _ledger(args: argparse.Namespace) -> None:
 async def _dashboard(args: argparse.Namespace) -> None:
     """Scan, write, check, then publish `public/dashboard.json` (Phase 2A step 3).
 
-    Called after `ledger` at the end of the collect workflows. The dashboard is written even when
-    the writer fails, with the insights it could keep; the command then exits non-zero.
+    Called after `ledger` at the end of the collect workflows. No AI model is called.
     """
     from dome_open_data.insights import config as insights_config
 
@@ -141,9 +140,7 @@ async def _dashboard(args: argparse.Namespace) -> None:
     registry = load_registry(Path(args.registry))
     config = insights_config.load(Path(args.config), registry)
     at = datetime.now(UTC)
-    built, outcome = await dashboard.build(
-        storage, registry, config, at, use_model=not args.no_model
-    )
+    built, outcome = await dashboard.build(storage, registry, config, at)
     if args.print:
         print(ledger.serialise(built).decode("utf-8"))
     else:
@@ -151,17 +148,13 @@ async def _dashboard(args: argparse.Namespace) -> None:
         events = await dashboard.write_events(storage, outcome, at)
         print(f"{dashboard.DASHBOARD_KEY}: {written:,} bytes; governance events: {events}")
     print(
-        f"insights: {outcome.shortlisted} shortlisted, {outcome.kept} kept, "
-        f"{outcome.written} written by {outcome.model or 'no model'} "
-        f"({outcome.input_tokens} in, {outcome.output_tokens} out), "
+        f"insights: {outcome.shortlisted} shortlisted, "
         f"{outcome.published} published, {outcome.dropped} dropped"
     )
     for item in built["insights"]:
         print(f"  {item['tag']}: {item['headline']} [{item['figures_checked']}]")
     for item in built["dropped"]:
         print(f"  dropped {item['id']} [{item['figures_checked']}]")
-    if outcome.writer_error:
-        raise RuntimeError(f"the writer failed: {outcome.writer_error}")
 
 
 async def _verify(args: argparse.Namespace) -> None:
@@ -231,7 +224,6 @@ def main(argv: list[str] | None = None) -> int:
     dash.add_argument(
         "--print", action="store_true", help="print the JSON instead of writing it to the store"
     )
-    dash.add_argument("--no-model", action="store_true", help="publish without calling the writer")
 
     verify = commands.add_parser("verify", help="recount a vintage from raw and via DuckDB")
     verify.add_argument("source")
